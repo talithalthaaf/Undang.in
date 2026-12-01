@@ -69,16 +69,16 @@
         @endif
 
         @if(session('error'))
-             <div class="mb-6 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-medium">
+            <div class="mb-6 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-medium">
                 ! {{ session('error') }}
             </div>
         @endif
 
         @if($errors->any())
             <div class="mb-6 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs">
-        @foreach($errors->all() as $err)
-            <p>! {{ $err }}</p>
-        @endforeach
+                @foreach($errors->all() as $err)
+                    <p>! {{ $err }}</p>
+                @endforeach
             </div>
         @endif
 
@@ -266,7 +266,7 @@
 
             <div id="love-story-list" class="space-y-4">
                 @php
-                    $stories = old('stories', $wedding->love_stories ?? [['year' => '', 'title' => '', 'story' => '']]);
+                    $stories = old('stories', $wedding->love_stories ?: [['year' => '', 'title' => '', 'story' => '']]);
                 @endphp
                 @foreach($stories as $i => $item)
                 <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#DCD5C7] space-y-3">
@@ -334,7 +334,7 @@
         </div>
 
         {{-- Pilih Template Desain Undangan --}}
-        <form action="{{ route('wedding.update.template') }}" method="POST" class="card-surface p-6 md:p-8 mb-10">
+        <form id="template" action="{{ route('wedding.update.template') }}" method="POST" class="card-surface p-6 md:p-8 mb-10">
             @csrf
             <div class="flex items-start space-x-3 mb-6">
                 <span class="text-[#5C594F] mt-0.5">⊞</span>
@@ -368,7 +368,7 @@
                         <div class="h-44 rounded-lg bg-[#D6CBD0] overflow-hidden mb-3">
                             <img src="{{ asset('images/template-minimalist.png') }}" onerror="this.src='https://placehold.co/400x240/D6CBD0/3D3B35?text=Minimalist+Design'" alt="Minimalist design" class="w-full h-full object-cover">
                         </div>
-                        <p class="text-[11.5px] text-[#5C594F] leading-relaxed mb-4">Didesain khusus untuk pesta ballroom kontemporer bernuansa elegan, modern, dan arsitektural.</p>
+                        <p class="text-[11.5px] text-[#5C594F] leading-relaxed mb-4">Didesain khusus untuk perayaan indoor berkonsep modern dengan sentuhan yang elegan dan mewah.</p>
                         <div class="flex justify-end">
                             <span class="px-5 py-1 rounded-full text-[11px] font-medium bg-[#7A795E] text-white">pilih</span>
                         </div>
@@ -393,24 +393,12 @@
                 </button>
             </form>
             <p class="text-[11px] text-[#8C877D]">Pastikan seluruh data telah terisi dengan benar sebelum membuat tautan undangan</p>
-
-            @if(session('generated_link') || $wedding->slug)
-                @php
-                    $finalLink = session('generated_link') ?? url('/u/' . $wedding->slug);
-                @endphp
-                <div class="max-w-md mx-auto mt-5 p-3.5 rounded-full bg-[#F2ECE1] border border-[#7A795E] flex items-center justify-between gap-2">
-                    <input type="text" id="weddingUrl" value="{{ $finalLink }}" readonly class="bg-transparent text-xs text-[#1E1D1B] pl-3 w-full focus:outline-none">
-                    <button type="button" onclick="copyWeddingUrl()" class="btn-primary px-4 py-1.5 rounded-full text-[11px] font-medium shrink-0">
-                        Salin Link
-                    </button>
-                </div>
-            @endif
         </div>
     </main>
 
     <script>
         @php
-            $safeStories = $wedding->love_stories ?? [['year' => '', 'title' => '', 'story' => '']];
+            $safeStories = $wedding->love_stories ?: [['year' => '', 'title' => '', 'story' => '']];
         @endphp
         let storyCounter = {{ count($safeStories) }};
 
@@ -435,13 +423,6 @@
                 </div>`;
             list.insertAdjacentHTML('beforeend', row);
             storyCounter++;
-        }
-
-        function copyWeddingUrl() {
-            const input = document.getElementById('weddingUrl');
-            input.select();
-            navigator.clipboard.writeText(input.value);
-            alert('Tautan undangan disalin: ' + input.value);
         }
     </script>
 </body>
