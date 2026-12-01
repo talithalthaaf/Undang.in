@@ -17,7 +17,7 @@
                 dan permudah momen pernikahanmu.
             </p>
 
-            <a href="{{ route('register') }}"
+           <a href="{{ route('register') }}"
                class="inline-flex items-center gap-3 rounded-full bg-[#DDB9AA] px-7 py-3 font-['Inknut_Antiqua'] text-sm font-medium text-black transition hover:bg-[#CFA899]">
                  Buat Undanganmu
                  <span aria-hidden="true">→</span>
