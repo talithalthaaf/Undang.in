@@ -56,4 +56,8 @@
         <a href="{{ route('login') }}">Login sekarang</a>
     </p>
 
+<<<<<<< HEAD
 @endsection
+=======
+@endsection
+>>>>>>> feature/auth
