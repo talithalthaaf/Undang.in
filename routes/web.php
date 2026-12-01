@@ -18,3 +18,9 @@ Route::get('/register', [RegisteredUserController::class, 'create'])
 //proses Register
 Route::post('/register', [RegisteredUserController::class, 'store'])
     ->name('register.store');
+
+
+
+use App\Http\Controllers\InvitationController;
+
+Route::get('/u/{slug}', [InvitationController::class, 'show']);
