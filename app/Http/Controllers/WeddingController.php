@@ -119,18 +119,18 @@ class WeddingController extends Controller
         return back()->with('success', 'Foto berhasil dihapus!');
     }
 
-    //simpan Pilihan Template
+    //simpan pilihan template 
     public function updateTemplate(Request $request)
     {
         $validated = $request->validate([
-            'template' => 'required|in:whimsical,minimalist', // Whimsical & Minimalist[cite: 1]
+            'template' => 'required|in:whimsical,minimalist',
         ]);
 
         $this->getUserWedding()->update($validated);
         return back()->with('success', 'Pilihan template design undangan berhasil disimpan!');
     }
 
-    //tombol Bawah: simpan data & dapatkan Link
+    // simpan data n dapatkan link
     public function generateLink()
     {
         $wedding = $this->getUserWedding();
@@ -145,7 +145,27 @@ class WeddingController extends Controller
             $wedding->save();
         }
 
-        return back()->with('generated_link', url('/u/' . $wedding->slug))
-                     ->with('success', 'Tautan undangan unik siap dibagikan!');
+        // ke halaman dashboard pengantin (kotak HP & link) setelah klik tombol Generate
+        return redirect()->route('wedding.dashboard')
+                         ->with('success', 'Tautan undangan unik siap dibagikan!');
+    }
+
+    // dashboard preview
+    public function dashboard()
+    {
+        $wedding = $this->getUserWedding();
+        return view('wedding.dashboard', compact('wedding')); 
+    }
+
+    // menampilkan Undangan untuk Tamu (desain whimsical or minimalist)
+    public function showInvitation($slug)
+    {
+        $wedding = Wedding::where('slug', $slug)->firstOrFail();
+
+        if ($wedding->template === 'whimsical') {
+            return view('invitation.whimsical', compact('wedding'));
+        } else {
+            return view('invitation.minimalist', compact('wedding'));
+        }
     }
 }
