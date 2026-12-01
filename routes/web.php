@@ -14,23 +14,6 @@ Route::get('/', function () {
 // feature auth
 Route::view('/login', 'auth.login')->name('login');
 
-// ROUTE LOGIN SEMENTARA (hapus kalau sistem auth sudah di merge ke main)
-//Route::post('/login', function (Request $request) {
-    //$credentials = $request->validate([
-        //'email' => ['required', 'email'],
-        //'password' => ['required'],
-    //]);
-
-    //if (Auth::attempt($credentials)) {
-        //$request->session()->regenerate();
-        //return redirect()->intended('/wedding/edit'); 
-   // }
-
-   // return back()->withErrors([
-        ///'email' => 'Email atau password yang dimasukkan salah.',
-    //])->onlyInput('email');
-//})->name('login.store');
-
 Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
 Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
 
