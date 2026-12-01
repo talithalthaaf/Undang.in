@@ -15,7 +15,7 @@
     @endif
 
     {{-- Form Login --}}
-    <form action="#" method="POST">
+    <form action="{{ route('login.store') }}" method="POST">
         @csrf
 
         {{-- Input Email --}}

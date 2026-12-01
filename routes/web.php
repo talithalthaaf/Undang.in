@@ -1,27 +1,28 @@
-
 <?php
 
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\WeddingController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request; 
-use Illuminate\Support\Facades\Auth; 
 
+// 1. LANDING PAGE (Sementara pakai welcome dulu biar aman)
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing.index'); 
 });
 
-// feature auth
-Route::view('/login', 'auth.login')->name('login');
+// 2. AUTH (Login & Register)
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+});
 
-Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-
-// feature form wedding (hanya untuk yang login)
+// 3. FORM WEDDING (Wajib Login)
 Route::middleware(['auth'])->group(function () {
     Route::get('/wedding/edit', [WeddingController::class, 'edit'])->name('wedding.edit');
-
     Route::post('/wedding/couple', [WeddingController::class, 'updateCouple'])->name('wedding.update.couple');
     Route::post('/wedding/event', [WeddingController::class, 'updateEvent'])->name('wedding.update.event');
     Route::post('/wedding/notes', [WeddingController::class, 'updateNotes'])->name('wedding.update.notes');
@@ -30,10 +31,8 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/wedding/photo/{index}', [WeddingController::class, 'deletePhoto'])->name('wedding.delete.photo');
     Route::post('/wedding/template', [WeddingController::class, 'updateTemplate'])->name('wedding.update.template');
     Route::post('/wedding/generate-link', [WeddingController::class, 'generateLink'])->name('wedding.generate.link');
-    
-    // route dashboard pengantin 
     Route::get('/wedding/dashboard', [WeddingController::class, 'dashboard'])->name('wedding.dashboard');
 });
 
-// route tamu membuka link /u/nama-unik
+// 4. HALAMAN TAMU
 Route::get('/u/{slug}', [WeddingController::class, 'showInvitation'])->name('invitation.show');
