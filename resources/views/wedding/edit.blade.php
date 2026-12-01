@@ -67,9 +67,13 @@
                 ✓ {{ session('success') }}
             </div>
         @endif
+
         @if(session('error'))
-            <div class="mb-6 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs font-medium">
-                ! {{ session('error') }}
+            @if($errors->any())
+             <div class="mb-6 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-xs">
+        @foreach($errors->all() as $err)
+            <p>! {{ $err }}</p>
+        @endforeach
             </div>
         @endif
 
