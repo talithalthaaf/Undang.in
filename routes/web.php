@@ -3,11 +3,12 @@
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\WeddingController;
+use App\Http\Controllers\InvitationController;
 use Illuminate\Support\Facades\Route;
 
-// 1. LANDING PAGE (Sementara pakai welcome dulu biar aman)
+// 1. LANDING PAGE
 Route::get('/', function () {
-    return view('landing.index'); 
+    return view('landing.index');
 });
 
 // 2. AUTH (Login & Register)
@@ -20,11 +21,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-//proses Register
-Route::post('/register', [RegisteredUserController::class, 'store'])
-    ->name('register.store');
-
-// 3. FORM WEDDING (Wajib Login) 
+// 3. FORM WEDDING (Wajib Login)
 Route::middleware(['auth'])->group(function () {
     Route::get('/wedding/edit', [WeddingController::class, 'edit'])->name('wedding.edit');
     Route::post('/wedding/couple', [WeddingController::class, 'updateCouple'])->name('wedding.update.couple');
@@ -38,6 +35,5 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/wedding/dashboard', [WeddingController::class, 'dashboard'])->name('wedding.dashboard');
 });
 
-// 4. HALAMAN TAMU 
-use App\Http\Controllers\InvitationController;
+// 4. HALAMAN TAMU
 Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
