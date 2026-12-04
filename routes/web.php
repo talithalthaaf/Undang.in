@@ -1,12 +1,12 @@
-
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\WeddingController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\InvitationController;
+use Illuminate\Support\Facades\Route;
 
 // 1. LANDING PAGE
 Route::get('/', function () {
@@ -23,8 +23,14 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-// 3. FORM WEDDING (Wajib Login)
+// 3. DASHBOARD & FORM WEDDING (Wajib Login)
 Route::middleware(['auth'])->group(function () {
+    // Dashboard Monitoring
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/dashboard/wishes/{id}/pin', [DashboardController::class, 'togglePin'])->name('wishes.pin');
+    Route::delete('/dashboard/wishes/{id}', [DashboardController::class, 'destroyWish'])->name('wishes.destroy');
+
+    // Form Editor Undangan
     Route::get('/wedding/edit', [WeddingController::class, 'edit'])->name('wedding.edit');
     Route::post('/wedding/couple', [WeddingController::class, 'updateCouple'])->name('wedding.update.couple');
     Route::post('/wedding/event', [WeddingController::class, 'updateEvent'])->name('wedding.update.event');
