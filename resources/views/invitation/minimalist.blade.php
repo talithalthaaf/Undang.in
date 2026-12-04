@@ -74,7 +74,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="relative max-w-xl mx-auto">
             <div class="relative z-10 grid grid-cols-2 gap-0 items-stretch bg-ivory-warm border border-gold-mid rounded-t-xl overflow-hidden shadow-xl">
               <div class="border-r border-outline-variant p-2 bg-ivory-warm">
-                <img src="{{ $wedding->gallery_photos ? json_decode($wedding->gallery_photos)[0] : 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop' }}" alt="Foto Pasangan" class="w-full h-72 object-cover rounded-sm">
+                <img src="{{ !empty($wedding->gallery_photos) ? asset('storage/' . $wedding->gallery_photos[0]) : 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop' }}" alt="Foto Pasangan" class="w-full h-72 object-cover rounded-sm">
               </div>
               <div class="px-gutter-lg pt-gutter-xl pb-12 flex flex-col items-center justify-center text-center bg-ivory-warm">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft border border-gold-mid text-gold-deep font-label text-label-sm uppercase tracking-wider">
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
             @if($wedding->love_stories)
-              @foreach(json_decode($wedding->love_stories) as $story)
+              @foreach($wedding->love_stories as $story)
                 <article class="bg-ivory-warm border border-outline-variant rounded-xl p-gutter-lg gold-frame flex flex-col">
                   <span class="self-start px-3 py-0.5 rounded-full bg-gold-soft border border-gold-mid font-label text-label-sm text-gold-deep">{{ $story->date ?? 'Tanggal' }}</span>
                   <h3 class="font-headline italic text-title-lg text-primary mt-gutter-sm">{{ $story->title ?? 'Judul' }}</h3>
