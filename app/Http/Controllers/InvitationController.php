@@ -3,22 +3,21 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Wedding; 
 
 class InvitationController extends Controller
 {
     public function show($slug)
     {
-        // data dummy sementara 
-        $wedding = (object) [
-            'bride_nickname' => 'Alya',
-            'groom_nickname' => 'Rizky',
-            'wedding_date' => '20 Juni 2027',
-            'location_name' => 'Plataran Menteng Garden Conservatory',
-            'maps_link' => 'https://maps.google.com/?q=Plataran+Menteng+Jakarta',
-            'template' => 'minimalist' 
-        ];
+        // ambil data dari database berdasarkan slug
+        $wedding = Wedding::where('slug', $slug)->first();
 
-        // pemilihan template 
+        // jika undangan tidak ada
+        if (!$wedding) {
+            abort(404, 'Undangan tidak ditemukan');
+        }
+
+        // pilih template
         if ($wedding->template == 'whimsical') {
             return view('invitation.whimsical', compact('wedding'));
         } else {
