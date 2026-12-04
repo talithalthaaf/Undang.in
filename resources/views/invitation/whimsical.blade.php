@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -195,9 +196,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=PT+Sans:wght@400;700&display=swap"
+        rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+        rel="stylesheet">
 
     <style>
         .material-symbols-outlined,
@@ -249,14 +254,12 @@
             $galleryPhotos = $galleryPhotos->toArray();
         }
 
-        $galleryPhoto = is_array($galleryPhotos)
-            ? ($galleryPhotos[0] ?? null)
-            : null;
+        $galleryPhoto = is_array($galleryPhotos) ? $galleryPhotos[0] ?? null : null;
 
         if (is_array($galleryPhoto)) {
-            $galleryPhoto = $galleryPhoto['path'] ?? $galleryPhoto['url'] ?? null;
+            $galleryPhoto = $galleryPhoto['path'] ?? ($galleryPhoto['url'] ?? null);
         } elseif (is_object($galleryPhoto)) {
-            $galleryPhoto = $galleryPhoto->path ?? $galleryPhoto->url ?? null;
+            $galleryPhoto = $galleryPhoto->path ?? ($galleryPhoto->url ?? null);
         }
 
         if ($galleryPhoto && preg_match('/^https?:\/\//i', $galleryPhoto)) {
@@ -265,10 +268,11 @@
             $galleryPhotoUrl = asset(
                 str_starts_with(ltrim($galleryPhoto, '/'), 'storage/')
                     ? ltrim($galleryPhoto, '/')
-                    : 'storage/' . ltrim($galleryPhoto, '/')
+                    : 'storage/' . ltrim($galleryPhoto, '/'),
             );
         } else {
-            $galleryPhotoUrl = 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop';
+            $galleryPhotoUrl =
+                'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop';
         }
 
         // menyiapkan data love story
@@ -292,12 +296,10 @@
         $storyThree = $loveStories[2] ?? null;
 
         // menyiapkan tanggal dan waktu
-        $akadDate = $wedding->akad_date
-            ? \Carbon\Carbon::parse($wedding->akad_date)
-            : now();
+        $akadDate = $wedding->akad_date ? \Carbon\Carbon::parse($wedding->akad_date) : now();
 
-        $akadMapsUrl = $wedding->akad_maps_url
-            ?: 'https://maps.google.com/?q=' . urlencode($wedding->akad_venue ?? 'Jakarta');
+        $akadMapsUrl =
+            $wedding->akad_maps_url ?: 'https://maps.google.com/?q=' . urlencode($wedding->akad_venue ?? 'Jakarta');
     @endphp
 
     <!-- sticky botanical top navigation -->
@@ -309,13 +311,18 @@
             </a>
 
             <div class="hidden md:flex items-center gap-gutter-lg">
-                <a href="#couple" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Mempelai</a>
-                <a href="#love-story" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Kisah</a>
-                <a href="#events" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Acara</a>
-                <a href="#rsvp" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">RSVP</a>
+                <a href="#couple"
+                    class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Mempelai</a>
+                <a href="#love-story"
+                    class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Kisah</a>
+                <a href="#events"
+                    class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Acara</a>
+                <a href="#rsvp"
+                    class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">RSVP</a>
             </div>
 
-            <span class="px-3 py-1 rounded-full bg-butter-soft border border-butter-mid font-label text-label-sm text-primary whitespace-nowrap">
+            <span
+                class="px-3 py-1 rounded-full bg-butter-soft border border-butter-mid font-label text-label-sm text-primary whitespace-nowrap">
                 Undang.in
             </span>
         </nav>
@@ -324,18 +331,27 @@
     <main class="min-h-[1024px] w-full overflow-x-hidden">
 
         <!-- 1. wedding invitation cover -->
-        <section id="cover" class="relative min-h-[1024px] flex items-center justify-center px-gutter-md md:px-gutter-xl py-section bg-blush-soft overflow-hidden">
+        <section id="cover"
+            class="relative min-h-[1024px] flex items-center justify-center px-gutter-md md:px-gutter-xl py-section bg-blush-soft overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="42"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="42"></div>
 
-            <div class="relative z-20 max-w-2xl w-full bg-ivory-warm border-2 border-blush-deep rounded-xl p-gutter-md md:p-gutter-xl vintage-card-shadow">
+            <div
+                class="relative z-20 max-w-2xl w-full bg-ivory-warm border-2 border-blush-deep rounded-xl p-gutter-md md:p-gutter-xl vintage-card-shadow">
 
-                <div class="border border-butter-mid rounded-lg px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section text-center flex flex-col items-center gap-gutter-md bg-surface-container-lowest">
+                <div
+                    class="border border-butter-mid rounded-lg px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section text-center flex flex-col items-center gap-gutter-md bg-surface-container-lowest">
 
-                    <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-blush-soft border border-blush-mid">
-                        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">auto_awesome</span>
-                        <span class="font-label text-label-sm uppercase tracking-widest text-primary whitespace-nowrap">Undangan Pernikahan</span>
-                        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">auto_awesome</span>
+                    <div
+                        class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-blush-soft border border-blush-mid">
+                        <span class="material-symbols-outlined text-primary text-title-md"
+                            aria-hidden="true">auto_awesome</span>
+                        <span
+                            class="font-label text-label-sm uppercase tracking-widest text-primary whitespace-nowrap">Undangan
+                            Pernikahan</span>
+                        <span class="material-symbols-outlined text-primary text-title-md"
+                            aria-hidden="true">auto_awesome</span>
                     </div>
 
                     <p class="font-headline italic text-headline-md text-secondary mt-gutter-xs">
@@ -352,7 +368,8 @@
                         </p>
                     </div>
 
-                    <div class="max-w-md w-full bg-surface-container-low border border-butter-mid rounded-lg px-gutter-lg py-gutter-md mt-gutter-xs">
+                    <div
+                        class="max-w-md w-full bg-surface-container-low border border-butter-mid rounded-lg px-gutter-lg py-gutter-md mt-gutter-xs">
                         <p class="font-body text-body-md text-on-surface-variant">
                             Kepada Yth. Bapak/Ibu/Saudara/i
                         </p>
@@ -362,7 +379,9 @@
                         </p>
                     </div>
 
-                    <a href="#hero" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary border border-primary-container shadow-lg hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
+                    <a href="#hero" data-component-id="button-with-icon" data-component-type="button"
+                        data-component-variant="with-icon"
+                        class="mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary border border-primary-container shadow-lg hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
                         <span class="font-label text-label-lg whitespace-nowrap">Buka Undangan</span>
                     </a>
@@ -372,28 +391,32 @@
         </section>
 
         <!-- 2. hero section -->
-        <section id="hero" class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
+        <section id="hero"
+            class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="28"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="28"></div>
 
             <div class="relative z-20 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
 
                 <div class="md:col-span-5 relative">
                     <div class="p-3 bg-blush-soft border-2 border-blush-deep floral-arch-frame vintage-card-shadow">
-                        <img
-                            src="{{ $galleryPhotoUrl }}"
+                        <img src="{{ $galleryPhotoUrl }}"
                             alt="Foto {{ $wedding->bride_nickname }} dan {{ $wedding->groom_nickname }}"
                             class="w-full h-96 md:h-[460px] object-cover floral-arch-frame border-2 border-ivory-warm"
-                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop';"
-                        >
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop';">
                     </div>
                 </div>
 
                 <div class="md:col-span-7 flex flex-col items-start gap-gutter-md md:pl-gutter-lg min-w-0">
 
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-butter-mid">
-                        <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">local_florist</span>
-                        <span class="font-label text-label-sm uppercase tracking-widest text-primary whitespace-nowrap">We are getting married!</span>
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-low border border-butter-mid">
+                        <span class="material-symbols-outlined text-primary text-title-md"
+                            aria-hidden="true">local_florist</span>
+                        <span
+                            class="font-label text-label-sm uppercase tracking-widest text-primary whitespace-nowrap">We
+                            are getting married!</span>
                     </div>
 
                     <h2 class="font-script text-script-xl-mobile md:text-script-xl text-primary min-w-0">
@@ -404,9 +427,12 @@
                         {{ $akadDate->translatedFormat('l, d F Y') }} · {{ $wedding->akad_venue ?? 'Jakarta' }}
                     </p>
 
-                    <div class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg shadow-sm max-w-lg">
+                    <div
+                        class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg shadow-sm max-w-lg">
                         <p class="font-body text-body-md text-on-surface-variant text-pretty">
-                            Di antara mekarnya bunga taman dan hangatnya doa orang-orang terkasih, kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan janji suci kami menuju kehidupan baru bersama selamanya.
+                            Di antara mekarnya bunga taman dan hangatnya doa orang-orang terkasih, kami mengundang
+                            Bapak/Ibu/Saudara/i untuk menyaksikan janji suci kami menuju kehidupan baru bersama
+                            selamanya.
                         </p>
                     </div>
 
@@ -415,20 +441,25 @@
         </section>
 
         <!-- 3. couple introduction -->
-        <section id="couple" class="relative bg-surface-container border-t border-butter-mid px-gutter-md md:px-gutter-xl py-section overflow-hidden">
+        <section id="couple"
+            class="relative bg-surface-container border-t border-butter-mid px-gutter-md md:px-gutter-xl py-section overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="28"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="28"></div>
 
             <div class="relative z-20 max-w-5xl mx-auto">
 
                 <div class="text-center mb-gutter-xl">
-                    <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-1">Mempelai Berbahagia</p>
-                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-primary">Dua Hati Satu Cerita</h2>
+                    <p class="font-label text-label-sm uppercase tracking-widest text-primary mb-1">Mempelai Berbahagia
+                    </p>
+                    <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-primary">Dua Hati Satu
+                        Cerita</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-11 gap-gutter-lg items-center">
 
-                    <article class="md:col-span-5 bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-xl vintage-card-shadow text-center">
+                    <article
+                        class="md:col-span-5 bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-xl vintage-card-shadow text-center">
 
                         <h3 class="font-script text-script-lg-mobile md:text-script-lg text-primary">
                             {{ $wedding->bride_name }}
@@ -449,12 +480,14 @@
                     </article>
 
                     <div class="md:col-span-1 flex justify-center">
-                        <div class="w-20 h-20 rounded-full bg-ivory-warm border-2 border-blush-deep flex items-center justify-center shadow-lg">
+                        <div
+                            class="w-20 h-20 rounded-full bg-ivory-warm border-2 border-blush-deep flex items-center justify-center shadow-lg">
                             <span class="font-script text-script-lg-mobile md:text-script-lg text-primary">&amp;</span>
                         </div>
                     </div>
 
-                    <article class="md:col-span-5 bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-xl vintage-card-shadow text-center">
+                    <article
+                        class="md:col-span-5 bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-xl vintage-card-shadow text-center">
 
                         <h3 class="font-script text-script-lg-mobile md:text-script-lg text-primary">
                             {{ $wedding->groom_name }}
@@ -479,9 +512,11 @@
         </section>
 
         <!-- 4. love story section -->
-        <section id="love-story" class="relative bg-ivory-warm border-y border-outline-variant py-section px-gutter-md md:px-gutter-xl overflow-hidden">
+        <section id="love-story"
+            class="relative bg-ivory-warm border-y border-outline-variant py-section px-gutter-md md:px-gutter-xl overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="22"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="22"></div>
 
             <div class="relative z-20 max-w-4xl mx-auto">
 
@@ -495,67 +530,45 @@
                     </h2>
                 </div>
 
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
 
-                    <!-- cerita pertama -->
-                    <article class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
+                    @forelse ($wedding->love_stories ?? [] as $story)
+                        <article
+                            class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
 
-                        <span class="font-label text-label-sm text-primary">
-                            {{ data_get($storyOne, 'date') ?: 'September 2022' }}
-                        </span>
+                            <span class="font-label text-label-sm text-primary">
+                                {{ $story['year'] ?? '' }}
+                            </span>
 
-                        <h3 class="font-headline text-headline-md text-primary">
-                            {{ data_get($storyOne, 'title') ?: 'Awal Bertemu' }}
-                        </h3>
+                            <h3 class="font-headline text-headline-md text-primary">
+                                {{ $story['title'] ?? '' }}
+                            </h3>
 
-                        <p class="font-body text-body-md text-on-surface-variant">
-                            {{ data_get($storyOne, 'description') ?: 'Kami bertemu untuk pertama kalinya dan memulai cerita yang perlahan menjadi istimewa.' }}
-                        </p>
+                            <p class="font-body text-body-md text-on-surface-variant">
+                                {{ $story['story'] ?? '' }}
+                            </p>
 
-                    </article>
-
-                    <!-- cerita kedua -->
-                    <article class="bg-surface-container-low border border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
-
-                        <span class="font-label text-label-sm text-primary">
-                            {{ data_get($storyTwo, 'date') ?: 'Mei 2024' }}
-                        </span>
-
-                        <h3 class="font-headline text-headline-md text-primary">
-                            {{ data_get($storyTwo, 'title') ?: 'Menjalin Cerita' }}
-                        </h3>
-
-                        <p class="font-body text-body-md text-on-surface-variant">
-                            {{ data_get($storyTwo, 'description') ?: 'Seiring waktu, kami belajar untuk saling memahami dan tumbuh bersama dalam setiap perjalanan.' }}
-                        </p>
-
-                    </article>
-
-                    <!-- cerita ketiga -->
-                    <article class="bg-blush-soft border border-blush-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
-
-                        <span class="font-label text-label-sm text-primary">
-                            {{ data_get($storyThree, 'date') ?: $akadDate->translatedFormat('d F Y') }}
-                        </span>
-
-                        <h3 class="font-headline text-headline-md text-primary">
-                            {{ data_get($storyThree, 'title') ?: 'Menuju Selamanya' }}
-                        </h3>
-
-                        <p class="font-body text-body-md text-on-surface-variant">
-                            {{ data_get($storyThree, 'description') ?: 'Dengan restu kedua keluarga, kami melangkah bersama menuju kehidupan baru.' }}
-                        </p>
-
-                    </article>
+                        </article>
+                    @empty
+                        <div class="col-span-full text-center py-gutter-lg">
+                            <p class="font-body text-body-md text-on-surface-variant">
+                                Kisah cinta belum ditambahkan.
+                            </p>
+                        </div>
+                    @endforelse
 
                 </div>
+
             </div>
         </section>
 
         <!-- 5. countdown section -->
-        <section id="countdown" class="relative bg-blush-soft border-y border-blush-mid py-section px-gutter-md md:px-gutter-xl overflow-hidden">
+        <section id="countdown"
+            class="relative bg-blush-soft border-y border-blush-mid py-section px-gutter-md md:px-gutter-xl overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="20"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="20"></div>
 
             <div class="relative z-20 max-w-4xl mx-auto text-center">
 
@@ -570,22 +583,30 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md md:gap-gutter-lg max-w-3xl mx-auto">
 
                     <div class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow">
-                        <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block" id="cd-days">00</span>
+                        <span
+                            class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block"
+                            id="cd-days">00</span>
                         <span class="font-label text-label-lg text-on-surface-variant mt-1 block">Hari</span>
                     </div>
 
                     <div class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow">
-                        <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block" id="cd-hours">00</span>
+                        <span
+                            class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block"
+                            id="cd-hours">00</span>
                         <span class="font-label text-label-lg text-on-surface-variant mt-1 block">Jam</span>
                     </div>
 
                     <div class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow">
-                        <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block" id="cd-mins">00</span>
+                        <span
+                            class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block"
+                            id="cd-mins">00</span>
                         <span class="font-label text-label-lg text-on-surface-variant mt-1 block">Menit</span>
                     </div>
 
                     <div class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow">
-                        <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block" id="cd-secs">00</span>
+                        <span
+                            class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums block"
+                            id="cd-secs">00</span>
                         <span class="font-label text-label-lg text-on-surface-variant mt-1 block">Detik</span>
                     </div>
 
@@ -594,9 +615,11 @@
         </section>
 
         <!-- 6. wedding event details -->
-        <section id="events" class="relative bg-surface-container px-gutter-md md:px-gutter-xl py-section overflow-hidden">
+        <section id="events"
+            class="relative bg-surface-container px-gutter-md md:px-gutter-xl py-section overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="24"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="24"></div>
 
             <div class="relative z-20 max-w-5xl mx-auto">
 
@@ -613,7 +636,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl mb-gutter-xl">
 
                     <!-- akad -->
-                    <article class="bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
+                    <article
+                        class="bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
 
                         <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
                             Akad Nikah
@@ -621,7 +645,8 @@
 
                         <p class="font-label text-label-lg text-on-surface-variant">
                             {{ $akadDate->translatedFormat('l, d F Y') }}
-                            · {{ $wedding->akad_start_time ?? '08.00' }} – {{ $wedding->akad_end_time ?? '10.00' }} WIB
+                            · {{ $wedding->akad_start_time ?? '08.00' }} – {{ $wedding->akad_end_time ?? '10.00' }}
+                            WIB
                         </p>
 
                         <p class="font-title text-title-lg text-primary mt-gutter-xs">
@@ -632,15 +657,18 @@
                             {{ $wedding->akad_address }}
                         </p>
 
-                        <a href="#map-preview" class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-blush-soft text-primary border border-blush-deep hover:bg-blush-mid transition-colors whitespace-nowrap">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                        <a href="#map-preview"
+                            class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-blush-soft text-primary border border-blush-deep hover:bg-blush-mid transition-colors whitespace-nowrap">
+                            <span class="material-symbols-outlined text-title-md"
+                                aria-hidden="true">location_on</span>
                             <span class="font-label text-label-lg whitespace-nowrap">Lihat Lokasi</span>
                         </a>
 
                     </article>
 
                     <!-- resepsi -->
-                    <article class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
+                    <article
+                        class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
 
                         <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary">
                             Resepsi Pernikahan
@@ -648,7 +676,8 @@
 
                         <p class="font-label text-label-lg text-on-surface-variant">
                             {{ \Carbon\Carbon::parse($wedding->resepsi_date ?? $wedding->akad_date)->translatedFormat('l, d F Y') }}
-                            · {{ $wedding->resepsi_start_time ?? '11.00' }} – {{ $wedding->resepsi_end_time ?? '14.00' }} WIB
+                            · {{ $wedding->resepsi_start_time ?? '11.00' }} –
+                            {{ $wedding->resepsi_end_time ?? '14.00' }} WIB
                         </p>
 
                         <p class="font-title text-title-lg text-primary mt-gutter-xs">
@@ -659,8 +688,10 @@
                             {{ $wedding->resepsi_address ?? $wedding->akad_address }}
                         </p>
 
-                        <a href="#map-preview" class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-blush-soft text-primary border border-blush-deep hover:bg-blush-mid transition-colors whitespace-nowrap">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                        <a href="#map-preview"
+                            class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-blush-soft text-primary border border-blush-deep hover:bg-blush-mid transition-colors whitespace-nowrap">
+                            <span class="material-symbols-outlined text-title-md"
+                                aria-hidden="true">location_on</span>
                             <span class="font-label text-label-lg whitespace-nowrap">Lihat Lokasi</span>
                         </a>
 
@@ -669,36 +700,33 @@
                 </div>
 
                 <!-- map preview -->
-                <div id="map-preview" class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-md max-w-3xl mx-auto vintage-card-shadow flex flex-col items-center gap-gutter-md">
+                <div id="map-preview"
+                    class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-md max-w-3xl mx-auto vintage-card-shadow flex flex-col items-center gap-gutter-md">
 
                     <div class="relative w-full">
 
-<iframe
-    src="https://maps.google.com/maps?q={{ urlencode(($wedding->akad_venue ?? '') . ' ' . ($wedding->akad_address ?? '')) }}&t=&z=15&ie=UTF8&iwloc=&output=embed"
-    width="100%"
-    height="224"
-    class="w-full h-56 rounded-lg border border-outline-variant"
-    style="border: 0;"
-    allowfullscreen
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade">
-</iframe>
+                        <iframe
+                            src="https://maps.google.com/maps?q={{ urlencode(($wedding->akad_venue ?? '') . ' ' . ($wedding->akad_address ?? '')) }}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="224"
+                            class="w-full h-56 rounded-lg border border-outline-variant" style="border: 0;"
+                            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
 
-                        <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-ivory-warm border border-blush-mid shadow-sm">
-                            <span class="material-symbols-outlined text-primary text-label-lg" aria-hidden="true">location_on</span>
+                        <div
+                            class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-ivory-warm border border-blush-mid shadow-sm">
+                            <span class="material-symbols-outlined text-primary text-label-lg"
+                                aria-hidden="true">location_on</span>
                             <span class="font-label text-label-sm text-primary">Presisi Lokasi Venue</span>
                         </div>
 
                     </div>
 
-                    <a
-                        href="{{ $akadMapsUrl }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary border border-primary-container shadow-lg hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
 
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">near_me</span>
-                        <span class="font-label text-label-lg uppercase tracking-wider whitespace-nowrap">Buka Google Maps</span>
+                        <span class="font-label text-label-lg uppercase tracking-wider whitespace-nowrap">Buka Google
+                            Maps</span>
 
                     </a>
 
@@ -707,13 +735,16 @@
         </section>
 
         <!-- 6b. attire guide and attendance notes -->
-        <section id="dresscode" class="relative bg-blush-soft border-t border-blush-mid px-gutter-md md:px-gutter-xl py-section overflow-hidden">
+        <section id="dresscode"
+            class="relative bg-blush-soft border-t border-blush-mid px-gutter-md md:px-gutter-xl py-section overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="20"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="20"></div>
 
             <div class="relative z-20 max-w-3xl mx-auto flex flex-col gap-gutter-lg">
 
-                <article class="bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
+                <article
+                    class="bg-ivory-warm border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow text-center flex flex-col items-center gap-gutter-sm">
 
                     <div class="flex items-center justify-center gap-gutter-sm">
                         <span class="h-px w-8 bg-blush-mid"></span>
@@ -730,15 +761,19 @@
                     </p>
 
                     <p class="font-body text-body-md text-on-surface-variant text-balance max-w-md">
-                        Kami mengundang Anda mengenakan busana bernuansa lembut &amp; elegan: Cream, Sage, Peach, atau Beige.
+                        Kami mengundang Anda mengenakan busana bernuansa lembut &amp; elegan: Cream, Sage, Peach, atau
+                        Beige.
                     </p>
 
                 </article>
 
-                <article class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow flex items-center gap-gutter-md">
+                <article
+                    class="bg-ivory-warm border-2 border-butter-mid rounded-xl p-gutter-lg vintage-card-shadow flex items-center gap-gutter-md">
 
-                    <div class="w-12 h-12 rounded-md bg-butter-soft border border-butter-mid flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">schedule</span>
+                    <div
+                        class="w-12 h-12 rounded-md bg-butter-soft border border-butter-mid flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary text-headline-md"
+                            aria-hidden="true">schedule</span>
                     </div>
 
                     <div>
@@ -757,14 +792,17 @@
         </section>
 
         <!-- 7 and 8. rsvp and wedding wishes -->
-        <section id="rsvp" class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
+        <section id="rsvp"
+            class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="24"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="24"></div>
 
             <div class="relative z-20 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
 
                 <!-- form rsvp -->
-                <div class="md:col-span-6 bg-surface-container-lowest border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
+                <div
+                    class="md:col-span-6 bg-surface-container-lowest border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
 
                     <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary mb-gutter-md">
                         RSVP &amp; Doa Restu
@@ -775,36 +813,23 @@
                         <label class="flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-lg text-primary">Nama</span>
 
-                            <input
-                                id="rsvpName"
-                                type="text"
-                                required
-                                placeholder="Nama Bapak/Ibu/Saudara/i"
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
-                            >
+                            <input id="rsvpName" type="text" required placeholder="Nama Bapak/Ibu/Saudara/i"
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
                         </label>
 
                         <label class="flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-lg text-primary">Jumlah Kehadiran</span>
 
-                            <input
-                                id="rsvpGuests"
-                                type="number"
-                                min="1"
-                                max="5"
-                                value="2"
+                            <input id="rsvpGuests" type="number" min="1" max="5" value="2"
                                 required
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
-                            >
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
                         </label>
 
                         <label class="flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-lg text-primary">Konfirmasi Kehadiran</span>
 
-                            <select
-                                id="rsvpStatus"
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
-                            >
+                            <select id="rsvpStatus"
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
                                 <option value="Hadir">Ya, Saya Akan Hadir</option>
                                 <option value="Berhalangan">Maaf, Belum Bisa Hadir</option>
                             </select>
@@ -813,17 +838,12 @@
                         <label class="flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-lg text-primary">Ucapan dan Doa</span>
 
-                            <textarea
-                                id="rsvpMessage"
-                                rows="3"
-                                required
+                            <textarea id="rsvpMessage" rows="3" required
                                 placeholder="Tuliskan doa hangat untuk {{ $wedding->bride_nickname }} &amp; {{ $wedding->groom_nickname }}..."
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
-                            ></textarea>
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
                         </label>
 
-                        <button
-                            type="submit"
+                        <button type="submit"
                             class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors whitespace-nowrap">
 
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
@@ -839,7 +859,8 @@
                 </div>
 
                 <!-- wedding wishes -->
-                <div class="md:col-span-6 bg-blush-soft border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
+                <div
+                    class="md:col-span-6 bg-blush-soft border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
 
                     <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary mb-gutter-md">
                         Ucapan &amp; Doa Hangat
@@ -850,25 +871,30 @@
                         <article class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
 
                             <div class="flex items-center gap-1.5 mb-gutter-xs">
-                                <span class="material-symbols-outlined text-blush-deep text-title-md" aria-hidden="true">local_florist</span>
+                                <span class="material-symbols-outlined text-blush-deep text-title-md"
+                                    aria-hidden="true">local_florist</span>
                                 <span class="font-title text-title-md text-primary min-w-0">Tamu Undangan</span>
                             </div>
 
                             <p class="font-body text-body-md text-on-surface-variant">
-                                Selamat menempuh hidup baru {{ $wedding->bride_nickname }} &amp; {{ $wedding->groom_nickname }}! Semoga selalu bahagia dan diberkahi.
+                                Selamat menempuh hidup baru {{ $wedding->bride_nickname }} &amp;
+                                {{ $wedding->groom_nickname }}! Semoga selalu bahagia dan diberkahi.
                             </p>
 
                         </article>
 
-                        <article class="bg-surface-container-low border border-butter-mid rounded-lg p-gutter-md shadow-sm">
+                        <article
+                            class="bg-surface-container-low border border-butter-mid rounded-lg p-gutter-md shadow-sm">
 
                             <div class="flex items-center gap-1.5 mb-gutter-xs">
-                                <span class="material-symbols-outlined text-blush-deep text-title-md" aria-hidden="true">local_florist</span>
+                                <span class="material-symbols-outlined text-blush-deep text-title-md"
+                                    aria-hidden="true">local_florist</span>
                                 <span class="font-title text-title-md text-primary min-w-0">Keluarga dan Sahabat</span>
                             </div>
 
                             <p class="font-body text-body-md text-on-surface-variant">
-                                Turut berbahagia atas pernikahan kalian. Semoga perjalanan baru ini dipenuhi cinta dan kebahagiaan.
+                                Turut berbahagia atas pernikahan kalian. Semoga perjalanan baru ini dipenuhi cinta dan
+                                kebahagiaan.
                             </p>
 
                         </article>
@@ -880,9 +906,11 @@
         </section>
 
         <!-- 10. closing section -->
-        <footer class="relative bg-blush-soft border-t border-blush-mid py-section px-gutter-md md:px-gutter-xl text-center overflow-hidden">
+        <footer
+            class="relative bg-blush-soft border-t border-blush-mid py-section px-gutter-md md:px-gutter-xl text-center overflow-hidden">
 
-            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden" data-floral-count="24"></div>
+            <div class="floral-garden-layer absolute inset-0 pointer-events-none z-10 overflow-hidden"
+                data-floral-count="24"></div>
 
             <div class="relative z-20">
 
@@ -905,13 +933,32 @@
 
     <script>
         // render dekorasi bunga pada setiap section
-        (function () {
-            var palettes = [
-                { petal: '#E3B8C0', inner: '#9E5A68', center: '#DFC896' },
-                { petal: '#F7EED7', inner: '#DFC896', center: '#6D2E46' },
-                { petal: '#EAD4D8', inner: '#B87A86', center: '#DFC896' },
-                { petal: '#DFB49F', inner: '#C88A94', center: '#521830' },
-                { petal: '#F7E6E8', inner: '#E3B8C0', center: '#9E5A68' }
+        (function() {
+            var palettes = [{
+                    petal: '#E3B8C0',
+                    inner: '#9E5A68',
+                    center: '#DFC896'
+                },
+                {
+                    petal: '#F7EED7',
+                    inner: '#DFC896',
+                    center: '#6D2E46'
+                },
+                {
+                    petal: '#EAD4D8',
+                    inner: '#B87A86',
+                    center: '#DFC896'
+                },
+                {
+                    petal: '#DFB49F',
+                    inner: '#C88A94',
+                    center: '#521830'
+                },
+                {
+                    petal: '#F7E6E8',
+                    inner: '#E3B8C0',
+                    center: '#9E5A68'
+                }
             ];
 
             var seed = 42;
@@ -922,7 +969,8 @@
             }
 
             function makeFlowerSVG(size, pal, rot) {
-                return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 60 60" fill="none" style="transform:rotate(' + rot + 'deg)">' +
+                return '<svg width="' + size + '" height="' + size +
+                    '" viewBox="0 0 60 60" fill="none" style="transform:rotate(' + rot + 'deg)">' +
                     '<ellipse cx="14" cy="44" rx="10" ry="5" transform="rotate(-35 14 44)" fill="#A3B899" opacity="0.88"/>' +
                     '<ellipse cx="46" cy="44" rx="10" ry="5" transform="rotate(35 46 44)" fill="#8FA382" opacity="0.85"/>' +
                     '<circle cx="30" cy="14" r="10" fill="' + pal.petal + '"/>' +
@@ -935,7 +983,7 @@
                     '</svg>';
             }
 
-            document.querySelectorAll('.floral-garden-layer').forEach(function (layer) {
+            document.querySelectorAll('.floral-garden-layer').forEach(function(layer) {
                 var count = parseInt(layer.getAttribute('data-floral-count') || '20', 10);
                 var html = '';
 
@@ -962,7 +1010,8 @@
                         y = 84 + rand() * 12;
                     }
 
-                    html += '<div data-flower="true" style="position:absolute;left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;opacity:0.92;">' +
+                    html += '<div data-flower="true" style="position:absolute;left:' + x.toFixed(1) + '%;top:' +
+                        y.toFixed(1) + '%;opacity:0.92;">' +
                         makeFlowerSVG(size, pal, rot) +
                         '</div>';
                 }
@@ -972,13 +1021,13 @@
         })();
 
         // countdown pernikahan
-        (function () {
+        (function() {
             const dateString = @json($akadDate->format('Y-m-d'));
             const timeString = @json($wedding->akad_start_time ?? '08:00:00');
 
-            const normalizedTime = timeString.length === 5
-                ? timeString + ':00'
-                : timeString;
+            const normalizedTime = timeString.length === 5 ?
+                timeString + ':00' :
+                timeString;
 
             const target = new Date(
                 `${dateString}T${normalizedTime}+07:00`
@@ -1014,7 +1063,7 @@
         })();
 
         // rsvp sementara di sisi frontend
-        document.getElementById('rsvpForm').addEventListener('submit', function (event) {
+        document.getElementById('rsvpForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
             const name = document.getElementById('rsvpName').value.trim();
@@ -1059,4 +1108,5 @@
     </script>
 
 </body>
+
 </html>
