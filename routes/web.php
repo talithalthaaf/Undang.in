@@ -1,53 +1,46 @@
-
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\Request;
+use App\Http\Controllers\WeddingController;
+use App\Http\Controllers\InvitationController;
+use Illuminate\Support\Facades\Route;
 
+// 1. LANDING PAGE
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing.index');
 });
 
-//halaman Login
-Route::view('/login', 'auth.login')->name('login');
-
-// proses Login
-Route::post('/login', function (Request $request) {
-    $credentials = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required'],
-    ]);
-
-    if (Auth::attempt($credentials, $request->boolean('remember'))) {
-        $request->session()->regenerate();
-        return redirect()->intended('/dashboard');
-    }
-
-    return back()->withErrors([
-        'email' => 'Email atau password salah.',
-    ])->onlyInput('email');
+// 2. AUTH (Login & Register)
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
 });
 
-//halaman Register
-Route::get('/register', [RegisteredUserController::class, 'create'])
-    ->name('register');
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-//proses Register
-Route::post('/register', [RegisteredUserController::class, 'store'])
-    ->name('register.store');
+// 3. DASHBOARD & FORM WEDDING (Wajib Login)
+Route::middleware(['auth'])->group(function () {
+    // Dashboard Monitoring
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/dashboard/wishes/{id}/pin', [DashboardController::class, 'togglePin'])->name('wishes.pin');
+    Route::delete('/dashboard/wishes/{id}', [DashboardController::class, 'destroyWish'])->name('wishes.destroy');
 
-// Dashboard Mempelai
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-Route::post('/dashboard/wishes/{id}/pin', [DashboardController::class, 'togglePin'])->name('wishes.pin');
-Route::delete('/dashboard/wishes/{id}', [DashboardController::class, 'destroyWish'])->name('wishes.destroy');
+    // Form Editor Undangan
+    Route::get('/wedding/edit', [WeddingController::class, 'edit'])->name('wedding.edit');
+    Route::post('/wedding/couple', [WeddingController::class, 'updateCouple'])->name('wedding.update.couple');
+    Route::post('/wedding/event', [WeddingController::class, 'updateEvent'])->name('wedding.update.event');
+    Route::post('/wedding/notes', [WeddingController::class, 'updateNotes'])->name('wedding.update.notes');
+    Route::post('/wedding/story', [WeddingController::class, 'updateStory'])->name('wedding.update.story');
+    Route::post('/wedding/photo', [WeddingController::class, 'uploadPhoto'])->name('wedding.upload.photo');
+    Route::delete('/wedding/photo/{index}', [WeddingController::class, 'deletePhoto'])->name('wedding.delete.photo');
+    Route::post('/wedding/template', [WeddingController::class, 'updateTemplate'])->name('wedding.update.template');
+    Route::post('/wedding/generate-link', [WeddingController::class, 'generateLink'])->name('wedding.generate.link');
+    Route::get('/wedding/dashboard', [WeddingController::class, 'dashboard'])->name('wedding.dashboard');
+});
 
-// Logout
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-    return redirect('/login');
-})->name('logout');
+// 4. HALAMAN TAMU
+Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitation.show');

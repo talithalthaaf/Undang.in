@@ -1,4 +1,3 @@
-
 @extends('layouts.auth')
 
 @section('subtitle')
@@ -15,7 +14,7 @@
     @endif
 
     {{-- Form Login --}}
-    <form action="{{ route('login') }}" method="POST">
+    <form action="{{ route('login.store') }}" method="POST">
         @csrf
 
         {{-- Input Email --}}
