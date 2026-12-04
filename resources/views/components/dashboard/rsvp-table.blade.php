@@ -49,6 +49,10 @@
 
     <div class="flex justify-between items-center mt-3 text-[11px] text-[#818263]">
         <span>Menampilkan {{ count($rsvps) }} dari {{ $totalTanggapan }} tanggapan</span>
-        <a href="#" class="font-bold text-[#3C3E2B] hover:underline">Lihat Semua Tamu →</a>
+        @if(request()->boolean('all_rsvps'))
+        <a href="{{ route('dashboard') }}" class="font-bold text-[#3C3E2B] hover:underline">Tampilkan Lebih Sedikit ↑</a>
+        @else
+        <a href="{{ route('dashboard', ['all_rsvps' => 1]) }}" class="font-bold text-[#3C3E2B] hover:underline">Lihat Semua Tamu →</a>
+        @endif
     </div>
 </div>

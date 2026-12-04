@@ -14,6 +14,23 @@ Route::get('/', function () {
 //halaman Login
 Route::view('/login', 'auth.login')->name('login');
 
+// proses Login
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $request->session()->regenerate();
+        return redirect()->intended('/dashboard');
+    }
+
+    return back()->withErrors([
+        'email' => 'Email atau password salah.',
+    ])->onlyInput('email');
+});
+
 //halaman Register
 Route::get('/register', [RegisteredUserController::class, 'create'])
     ->name('register');

@@ -64,7 +64,9 @@
     {{-- Grid Bawah: Live Stream RSVP & Buku Tamu Digital --}}
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {{-- Kolom Kiri --}}
-        <x-dashboard.rsvp-table :rsvps="$recentRsvps" :totalTanggapan="$stats['total_tanggapan']" />
+        <div id="rsvp-container">
+            <x-dashboard.rsvp-table :rsvps="$recentRsvps" :totalTanggapan="$stats['total_tanggapan']" />
+        </div>
 
         {{-- Kolom Kanan --}}
         <div>
@@ -76,15 +78,90 @@
                 <span class="text-lg md:text-xl font-bold text-[#3C3E2B]">{{ $stats['total_pesan'] }} Pesan</span>
             </div>
 
-            <div class="space-y-4">
+            <div id="wishes-list" class="space-y-4">
                 @foreach($recentWishes as $wish)
                     <x-dashboard.guestbook-card :wish="$wish" />
                 @endforeach
             </div>
 
             <div class="text-right mt-3 text-[11px]">
-                <a href="#" class="font-bold text-[#3C3E2B] hover:underline">Lihat Semua Pesan →</a>
+                <a id="toggle-wishes-link" href="{{ route('dashboard', ['all_wishes' => 1]) }}" class="font-bold text-[#3C3E2B] hover:underline">Lihat Semua Pesan →</a>
             </div>
+
         </div>
     </section>
+
+    <script>
+        if (!window.dashboardAjaxLoaded) {
+            window.dashboardAjaxLoaded = true;
+
+            document.addEventListener('DOMContentLoaded', () => {
+                let showAllRsvps = false;
+                let showAllWishes = false;
+
+                async function refreshDashboard() {
+                    const url = `/dashboard?all_rsvps=${showAllRsvps ? 1 : 0}&all_wishes=${showAllWishes ? 1 : 0}`;
+                    const res = await fetch(url, {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (!res.ok) return;
+                    const contentType = res.headers.get('content-type') || '';
+                    if (!contentType.includes('application/json')) return;
+
+                    const data = await res.json();
+                    document.getElementById('rsvp-container').innerHTML = data.rsvps_html;
+                    document.getElementById('wishes-list').innerHTML = data.wishes_html;
+
+                    const wishesLink = document.getElementById('toggle-wishes-link');
+                    if (wishesLink) {
+                        wishesLink.textContent = showAllWishes ? 'Tampilkan Lebih Sedikit ↑' : 'Lihat Semua Pesan →';
+                    }
+                }
+
+                // 1. Intercept Pin & Hapus tanpa reload
+                document.addEventListener('submit', async (e) => {
+                    const form = e.target;
+                    if (!form.action.includes('/wishes/')) return;
+                    e.preventDefault();
+
+                    if (form.querySelector('input[value="DELETE"]') && !confirm('Hapus ucapan ini?')) return;
+
+                    const actionPath = new URL(form.action).pathname;
+                    await fetch(actionPath, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    refreshDashboard();
+                });
+
+                // 2. Intercept Tombol "Lihat Semua" tanpa reload
+                document.addEventListener('click', (e) => {
+                    const link = e.target.closest('a');
+                    if (!link) return;
+
+                    if (link.closest('#rsvp-container') && (link.href.includes('all_rsvps') || link.textContent.includes('Lihat Semua Tamu') || link.textContent.includes('Tampilkan Lebih Sedikit'))) {
+                        e.preventDefault();
+                        showAllRsvps = !showAllRsvps;
+                        refreshDashboard();
+                    } else if (link.id === 'toggle-wishes-link') {
+                        e.preventDefault();
+                        showAllWishes = !showAllWishes;
+                        refreshDashboard();
+                    }
+                });
+
+                // 3. Polling otomatis tiap 15 detik
+                setInterval(refreshDashboard, 15000);
+            });
+        }
+    </script>
 @endsection
