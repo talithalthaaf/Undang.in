@@ -2,26 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Wedding; 
+use App\Models\Wedding;
+use App\Models\Guestbook;
 
 class InvitationController extends Controller
 {
     public function show($slug)
     {
-        // ambil data dari database berdasarkan slug
         $wedding = Wedding::where('slug', $slug)->first();
 
-        // jika undangan tidak ada
         if (!$wedding) {
             abort(404, 'Undangan tidak ditemukan');
         }
 
-        // pilih template
+        $guestbooks = Guestbook::where('wedding_id', $wedding->id)
+            ->latest()
+            ->get();
+
         if ($wedding->template == 'whimsical') {
-            return view('invitation.whimsical', compact('wedding'));
-        } else {
-            return view('invitation.minimalist', compact('wedding'));
+            return view('invitation.whimsical', compact('wedding', 'guestbooks'));
         }
+
+        return view('invitation.minimalist', compact('wedding', 'guestbooks'));
     }
 }
