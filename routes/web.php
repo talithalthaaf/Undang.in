@@ -1,10 +1,12 @@
+
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\WeddingController;
+use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\InvitationController;
-use Illuminate\Support\Facades\Route;
 
 // 1. LANDING PAGE
 Route::get('/', function () {
@@ -37,3 +39,7 @@ Route::middleware(['auth'])->group(function () {
 
 // 4. HALAMAN TAMU
 Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
+
+// 5. PROSES RSVP DAN GUESTBOOK
+Route::post('/undangan/{weddingId}/rsvp', [RsvpController::class, 'store'])
+    ->name('rsvp.store');
