@@ -12,12 +12,12 @@
 
         <a href="{{ route('login') }}"
             class="font-sans font-normal text-base text-[#191919] hover:text-white transition-colors duration-300">
-            masuk
+            Masuk
         </a>
 
         <a href="{{ route('register') }}"
             class="font-sans font-normal text-base bg-[#8F8E6C] text-[#F7F5EE] px-6 py-1.5 rounded-full hover:bg-[#747451] transition-colors duration-300">
-            daftar
+            Daftar
         </a>
 
     </div>
