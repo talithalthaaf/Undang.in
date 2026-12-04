@@ -37,7 +37,7 @@
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <nav class="flex items-center gap-8 text-sm md:text-base font-semibold text-[#3C3E2B]">
                 <a href="{{ route('dashboard') }}" class="border-b-2 border-[#3C3E2B] pb-0.5">Dashboard</a>
-                <a href="#" class="opacity-75 hover:opacity-100 transition">Edit Undangan</a>
+                <a href="{{ url('/wedding/edit') }}" class="opacity-75 hover:opacity-100 transition">Edit Undangan</a>
             </nav>
 
             {{-- Dropdown Profil User --}}
