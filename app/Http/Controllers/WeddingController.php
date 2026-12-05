@@ -18,10 +18,11 @@ class WeddingController extends Controller
     public function edit()
     {
         $wedding = $this->getUserWedding();
+
         return view('wedding.edit', compact('wedding'));
     }
 
-    //card 1: Simpan Data Mempelai
+    // Card 1: Simpan Data Mempelai
     public function updateCouple(Request $request)
     {
         $validated = $request->validate([
@@ -34,10 +35,11 @@ class WeddingController extends Controller
         ]);
 
         $this->getUserWedding()->update($validated);
+
         return back()->with('success', 'Data kedua mempelai berhasil disimpan!');
     }
 
-    //card 2: Simpan Waktu & Lokasi
+    // Card 2: Simpan Waktu & Lokasi
     public function updateEvent(Request $request)
     {
         $validated = $request->validate([
@@ -56,10 +58,11 @@ class WeddingController extends Controller
         ]);
 
         $this->getUserWedding()->update($validated);
+
         return back()->with('success', 'Waktu dan lokasi acara berhasil disimpan!');
     }
 
-    //card 3: Simpan Ketentuan
+    // Card 3: Simpan Ketentuan
     public function updateNotes(Request $request)
     {
         $validated = $request->validate([
@@ -68,10 +71,11 @@ class WeddingController extends Controller
         ]);
 
         $this->getUserWedding()->update($validated);
+
         return back()->with('success', 'Catatan tambahan & ketentuan berhasil disimpan!');
     }
 
-    //card 4: Simpan Love Story 
+    // Card 4: Simpan Love Story
     public function updateStory(Request $request)
     {
         $request->validate([
@@ -81,27 +85,38 @@ class WeddingController extends Controller
             'stories.*.story' => 'nullable|string',
         ]);
 
-        $filtered = collect($request->stories ?? [])
-            ->filter(fn($item) => !empty($item['title']) || !empty($item['story']))
+        $filtered = collect($request->input('stories', []))
+            ->map(function ($item) {
+                return [
+                    'year' => trim((string) ($item['year'] ?? '')),
+                    'title' => trim((string) ($item['title'] ?? '')),
+                    'story' => trim((string) ($item['story'] ?? '')),
+                ];
+            })
+            ->filter(function ($item) {
+                return $item['year'] !== '' || $item['title'] !== '' || $item['story'] !== '';
+            })
             ->values()
             ->all();
 
         $this->getUserWedding()->update(['love_stories' => $filtered]);
+
         return back()->with('success', 'Love story berhasil disimpan!');
     }
 
-    //card 5: Unggah Foto
+    // Card 5: Unggah Foto
     public function uploadPhoto(Request $request)
     {
         $request->validate([
-            'photo' => 'required|image|mimes:jpeg,png,jpg|max:10240', // PNG, JPG hingga 10 MB
+            'photo' => 'required|image|mimes:jpeg,png,jpg|max:10240',
         ]);
 
         $wedding = $this->getUserWedding();
         $photos = $wedding->gallery_photos ?? [];
-        $photos[] = $request->file('photo')->store('weddings', 'public'); // Local Storage
+        $photos[] = $request->file('photo')->store('weddings', 'public');
 
         $wedding->update(['gallery_photos' => $photos]);
+
         return back()->with('success', 'Foto berhasil diunggah!');
     }
 
@@ -119,7 +134,7 @@ class WeddingController extends Controller
         return back()->with('success', 'Foto berhasil dihapus!');
     }
 
-    //simpan pilihan template design undangan
+    // Simpan pilihan template design undangan
     public function updateTemplate(Request $request)
     {
         $validated = $request->validate([
@@ -127,45 +142,48 @@ class WeddingController extends Controller
         ]);
 
         $this->getUserWedding()->update($validated);
+
         return back()->with('success', 'Pilihan template design undangan berhasil disimpan!');
     }
 
-    // simpan data n dapatkan link
+    // Simpan data & dapatkan link
     public function generateLink()
     {
         $wedding = $this->getUserWedding();
 
-        if (!$wedding->groom_nickname || !$wedding->bride_nickname) {
+        $groomNick = trim((string) $wedding->groom_nickname);
+        $brideNick = trim((string) $wedding->bride_nickname);
+
+        if ($groomNick === '' || $brideNick === '') {
             return back()->with('error', 'Lengkapi dan simpan Data Kedua Mempelai terlebih dahulu sebelum membuat tautan!');
         }
 
-        if (!$wedding->slug) {
-            $base = Str::slug($wedding->groom_nickname . '-' . $wedding->bride_nickname);
+        if (empty($wedding->slug)) {
+            $base = Str::slug($groomNick . '-' . $brideNick) ?: 'undangan';
             $wedding->slug = $base . '-' . Str::lower(Str::random(4));
             $wedding->save();
         }
 
-        // ke halaman preview (kotak HP & link) setelah klik tombol Generate
         return redirect()->route('wedding.preview')
-                         ->with('success', 'Tautan undangan unik siap dibagikan!');
+            ->with('success', 'Tautan undangan unik siap dibagikan!');
     }
 
-    // dashboard preview
+    // Halaman preview
     public function preview()
     {
         $wedding = $this->getUserWedding();
-        return view('wedding.preview', compact('wedding')); 
+
+        return view('wedding.preview', compact('wedding'));
     }
 
-    // menampilkan Undangan untuk Tamu (desain whimsical or minimalist)
+    // Menampilkan undangan untuk tamu
     public function showInvitation($slug)
     {
         $wedding = Wedding::where('slug', $slug)->firstOrFail();
 
-        if ($wedding->template === 'whimsical') {
-            return view('invitation.whimsical', compact('wedding'));
-        } else {
-            return view('invitation.minimalist', compact('wedding'));
-        }
+        return view(
+            $wedding->template === 'minimalist' ? 'invitation.minimalist' : 'invitation.whimsical',
+            compact('wedding')
+        );
     }
 }
