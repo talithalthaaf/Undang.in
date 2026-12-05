@@ -10,7 +10,7 @@ class Guestbook extends Model
        'wedding_id',
         'nama_tamu',
         'ucapan',
-        'is_pinned', 
+        'is_pinned',
     ];
 
     public function wedding()

@@ -12,7 +12,7 @@ class Rsvp extends Model
         'status_kehadiran',
         'jumlah_tamu',
     ];
-    
+
     public function wedding()
     {
         return $this->belongsTo(Wedding::class);

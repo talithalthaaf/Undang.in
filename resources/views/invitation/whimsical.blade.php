@@ -533,7 +533,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
 
-                    @forelse ($wedding->love_stories ?? [] as $story)
+                    @forelse ($loveStories as $story)
                         <article
                             class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
 
@@ -791,6 +791,7 @@
             </div>
         </section>
 
+   
         <!-- 7 and 8. rsvp and wedding wishes -->
         <section id="rsvp"
             class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
@@ -800,7 +801,7 @@
 
             <div class="relative z-20 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
 
-                <!-- form rsvp -->
+                <!-- RSVP Form -->
                 <div
                     class="md:col-span-6 bg-surface-container-lowest border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
 
@@ -808,69 +809,120 @@
                         RSVP &amp; Doa Restu
                     </h2>
 
-
-                    <form id="rsvpForm" action="{{ route('rsvp.store', $wedding->id) }}" method="POST"
+                    <form
+                        id="rsvpForm"
+                        action="{{ route('rsvp.store', ['weddingId' => $wedding->id]) }}"
+                        method="POST"
                         class="flex flex-col gap-gutter-md">
+
 
                         @csrf
 
+                        <!-- Nama Tamu -->
                         <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Nama</span>
-                            <input id="rsvpName" name="nama_tamu" type="text" required maxlength="100"
-                                value="{{ old('nama_tamu') }}" placeholder="Nama Bapak/Ibu/Saudara/i"
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
-                            @error('nama_tamu')
-                                <span class="text-red-600 text-sm">{{ $message }}</span>
-                            @enderror
+                            <span class="font-label text-label-lg text-primary">
+                                Nama
+                            </span>
+
+                            <input
+                                id="rsvpName"
+                                name="nama_tamu"
+                                type="text"
+                                value="{{ old('nama_tamu') }}"
+                                required
+                                maxlength="100"
+                                placeholder="Nama Bapak/Ibu/Saudara/i"
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
                         </label>
 
+                        <!-- Status Kehadiran -->
                         <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Jumlah Kehadiran</span>
-                            <input id="rsvpGuests" name="jumlah_tamu" type="number" min="1" max="5"
-                                value="{{ old('jumlah_tamu', 2) }}" required
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
-                            @error('jumlah_tamu')
-                                <span class="text-red-600 text-sm">{{ $message }}</span>
-                            @enderror
-                        </label>
+                            <span class="font-label text-label-lg text-primary">
+                                Konfirmasi Kehadiran
+                            </span>
 
-                        <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Konfirmasi Kehadiran</span>
-                            <select id="rsvpStatus" name="status_kehadiran" required
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
-                                <option value="hadir">Ya, Saya Akan Hadir</option>
-                                <option value="tidak_hadir">Maaf, Belum Bisa Hadir</option>
+                            <select
+                                id="rsvpStatus"
+                                name="status_kehadiran"
+                                required
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
+
+                                <option value="hadir" {{ old('status_kehadiran', 'hadir') === 'hadir' ? 'selected' : '' }}>
+                                    Ya, Saya Akan Hadir
+                                </option>
+
+                                <option value="tidak_hadir" {{ old('status_kehadiran') === 'tidak_hadir' ? 'selected' : '' }}>
+                                    Maaf, Belum Bisa Hadir
+                                </option>
                             </select>
-                            @error('status_kehadiran')
-                                <span class="text-red-600 text-sm">{{ $message }}</span>
-                            @enderror
                         </label>
 
+                        <!-- Jumlah Tamu -->
                         <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Ucapan dan Doa</span>
-                            <textarea id="rsvpMessage" name="ucapan" rows="3" required maxlength="1000"
-                                placeholder="Tuliskan doa hangat untuk {{ $wedding->bride_nickname }} &amp; {{ $wedding->groom_nickname }}..."
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">{{ old('ucapan') }}</textarea>
-                            @error('ucapan')
-                                <span class="text-red-600 text-sm">{{ $message }}</span>
-                            @enderror
+                            <span class="font-label text-label-lg text-primary">
+                                Jumlah Kehadiran
+                            </span>
+
+                            <input
+                                id="rsvpGuests"
+                                name="jumlah_tamu"
+                                type="number"
+                                min="1"
+                                max="5"
+                                value="{{ old('jumlah_tamu', 1) }}"
+                                required
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
                         </label>
 
-                        <button type="submit"
-                            class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors whitespace-nowrap">
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                            <span class="font-label text-label-lg whitespace-nowrap">Kirim Konfirmasi</span>
+                        <!-- Ucapan -->
+                        <label class="flex flex-col gap-gutter-xs">
+                            <span class="font-label text-label-lg text-primary">
+                                Ucapan dan Doa
+                            </span>
+
+                            <textarea
+                                id="rsvpMessage"
+                                name="ucapan"
+                                rows="3"
+                                required
+                                maxlength="1000"
+                                placeholder="Tuliskan doa hangat..."
+                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">{{ old('ucapan') }}</textarea>
+                        </label>
+
+                        <!-- Submit -->
+                        <button
+                            type="submit"
+                            class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary border border-primary-container shadow-lg hover:bg-primary-container transition-colors">
+
+                            <span class="material-symbols-outlined" aria-hidden="true">
+                                send
+                            </span>
+
+                            <span class="font-label text-label-lg">
+                                Kirim Konfirmasi
+                            </span>
                         </button>
 
+                        <!-- Success Message -->
                         @if (session('success'))
-                            <p class="font-body text-body-md text-secondary" role="status">
+                            <p class="text-secondary text-sm" role="status">
                                 {{ session('success') }}
                             </p>
                         @endif
+
+                        <!-- Validation Error -->
+                        @if ($errors->any())
+                            <div class="text-red-600 text-sm" role="alert">
+                                {{ $errors->first() }}
+                            </div>
+                        @endif
+
+
                     </form>
                 </div>
 
-                <!-- wedding wishes -->
+                <!-- Wedding Wishes -->
                 <div
                     class="md:col-span-6 bg-blush-soft border-2 border-blush-mid rounded-xl p-gutter-lg md:p-gutter-xl vintage-card-shadow">
 
@@ -879,31 +931,43 @@
                     </h2>
 
                     <div id="wishesList" class="flex flex-col gap-gutter-md">
-                        @if (isset($ucapanTamu) && count($ucapanTamu) > 0)
-                            @foreach ($ucapanTamu as $ucapan)
-                                <article
-                                    class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
-                                    <div class="flex items-center gap-1.5 mb-gutter-xs">
-                                        <span class="material-symbols-outlined text-blush-deep text-title-md"
-                                            aria-hidden="true">local_florist</span>
-                                        <span
-                                            class="font-title text-title-md text-primary min-w-0">{{ $ucapan->nama_tamu }}</span>
-                                    </div>
-                                    <p class="font-body text-body-md text-on-surface-variant">{{ $ucapan->ucapan }}
-                                    </p>
-                                </article>
-                            @endforeach
-                        @else
-                            <p class="font-body text-body-md text-center text-gray-500 py-4">Belum ada ucapan. Jadilah
-                                yang pertama!</p>
-                        @endif
-                    </div>
 
+                        @forelse ($guestbooks as $guestbook)
+                            <article
+                                class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
+
+                                <div class="flex items-center gap-1.5 mb-gutter-xs">
+
+                                    <span
+                                        class="material-symbols-outlined text-blush-deep text-title-md"
+                                        aria-hidden="true">
+                                        local_florist
+                                    </span>
+
+                                    <span class="font-title text-title-md text-primary min-w-0">
+                                        {{ $guestbook->nama_tamu }}
+                                    </span>
+
+                                </div>
+
+                                <p class="font-body text-body-md text-on-surface-variant">
+                                    {{ $guestbook->ucapan }}
+                                </p>
+
+                            </article>
+
+                        @empty
+                            <p class="font-body text-body-md text-on-surface-variant text-center">
+                                Belum ada ucapan. Jadilah yang pertama mengirim doa!
+                            </p>
+                        @endforelse
+
+                    </div>
                 </div>
-            </div>
 
             </div>
         </section>
+
 
         <!-- 10. closing section -->
         <footer
@@ -1061,6 +1125,39 @@
             tick();
             setInterval(tick, 1000);
         })();
+
+
+
+            
+        // Mengatur jumlah tamu berdasarkan status kehadiran
+        (function() {
+            const status = document.getElementById('rsvpStatus');
+            const jumlah = document.getElementById('rsvpGuests');
+
+            if (!status || !jumlah) return;
+
+            function aturJumlahTamu() {
+                if (status.value === 'tidak_hadir') {
+                    jumlah.value = 0;
+                    jumlah.disabled = true;
+                    jumlah.required = false;
+                } else {
+                    if (Number(jumlah.value) < 1) {
+                        jumlah.value = 1;
+                    }
+
+                    jumlah.disabled = false;
+                    jumlah.required = true;
+                }
+            }
+
+            status.addEventListener('change', aturJumlahTamu);
+
+            aturJumlahTamu();
+        })();
+
+
+
     </script>
 
 </body>

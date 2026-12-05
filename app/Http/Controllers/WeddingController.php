@@ -71,7 +71,7 @@ class WeddingController extends Controller
         return back()->with('success', 'Catatan tambahan & ketentuan berhasil disimpan!');
     }
 
-    //card 4: Simpan Love Story 
+    //card 4: Simpan Love Story
     public function updateStory(Request $request)
     {
         $request->validate([
@@ -154,7 +154,7 @@ class WeddingController extends Controller
     public function preview()
     {
         $wedding = $this->getUserWedding();
-        return view('wedding.preview', compact('wedding')); 
+        return view('wedding.preview', compact('wedding'));
     }
 
     // menampilkan Undangan untuk Tamu (desain whimsical or minimalist)
