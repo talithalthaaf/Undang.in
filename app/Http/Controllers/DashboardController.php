@@ -18,17 +18,19 @@ class DashboardController extends Controller
         return implode(' ', array_slice($parts, 0, 2));
     }
 
-    private function formatCoupleName(?Wedding $weddingModel): string
+    private function formatCoupleName(?Wedding $weddingModel, ?string $fallbackUserName = null): string
     {
         if (!$weddingModel) {
-            return 'Hery & Dhika';
+            $cleanUser = trim((string) $fallbackUserName);
+            return $cleanUser !== '' ? $this->firstTwoWords($cleanUser) : '';
         }
 
         $rawCouple = $weddingModel->couple_name
             ?? trim(($weddingModel->groom_name ?? '') . ' & ' . ($weddingModel->bride_name ?? ''), " &\t\n\r\0\x0B");
 
         if ($rawCouple === '') {
-            return 'Hery & Dhika';
+            $cleanUser = trim((string) $fallbackUserName);
+            return $cleanUser !== '' ? $this->firstTwoWords($cleanUser) : '';
         }
 
         $sides = preg_split('/\s*&\s*|\s+dan\s+/i', $rawCouple);
@@ -37,7 +39,7 @@ class DashboardController extends Controller
             $sides
         )));
 
-        return !empty($shortSides) ? implode(' & ', $shortSides) : 'Hery & Dhika';
+        return !empty($shortSides) ? implode(' & ', $shortSides) : '';
     }
 
     public function index(Request $request)
@@ -60,11 +62,14 @@ class DashboardController extends Controller
             $timeText = " pukul {$start}{$end} WIB";
         }
 
+        $formattedDate = $rawDate
+            ? Carbon::parse($rawDate)->locale('id')->translatedFormat('l, d F Y') . $timeText
+            : '';
+
         $wedding = (object) [
-            'couple_name' => $this->formatCoupleName($weddingModel),
-            'event_date'  => $rawDate
-                ? Carbon::parse($rawDate)->locale('id')->translatedFormat('l, d F Y') . $timeText
-                : 'Sabtu, 22 Agustus 2026',
+            'has_wedding' => (bool) $weddingModel,
+            'couple_name' => $this->formatCoupleName($weddingModel, $user?->name),
+            'event_date'  => $formattedDate,
         ];
 
         $makeInitials = function (string $name): string {
@@ -76,105 +81,50 @@ class DashboardController extends Controller
         };
 
         // 1. Data RSVP (difilter per wedding_id kalau user punya wedding)
-        $rsvpQuery = $weddingModel
-            ? DB::table('rsvps')->where('wedding_id', $weddingModel->id)->orderByDesc('created_at')
-            : null;
+        $rsvpRows = $weddingModel
+            ? DB::table('rsvps')->where('wedding_id', $weddingModel->id)->orderByDesc('created_at')->get()
+            : collect();
 
-        if ($rsvpQuery && $rsvpQuery->exists()) {
-            $rsvpRows = $rsvpQuery->get();
+        $totalKonfirmasi = $rsvpRows->count();
+        $tamuHadir       = $rsvpRows->where('status_kehadiran', 'hadir')->count();
+        $berhalangan     = $rsvpRows->where('status_kehadiran', 'tidak_hadir')->count();
+        $totalPaxHadir   = (int) $rsvpRows->where('status_kehadiran', 'hadir')->sum('jumlah_tamu');
 
-            $totalKonfirmasi = $rsvpRows->count();
-            $tamuHadir       = $rsvpRows->where('status_kehadiran', 'hadir')->count();
-            $berhalangan     = $rsvpRows->where('status_kehadiran', 'tidak_hadir')->count();
-            $totalPaxHadir   = $rsvpRows->where('status_kehadiran', 'hadir')->sum('jumlah_tamu');
+        $persenHadir = $totalKonfirmasi > 0 ? round(($tamuHadir / $totalKonfirmasi) * 100) : 0;
+        $persenAbsen = $totalKonfirmasi > 0 ? (100 - $persenHadir) : 0;
 
-            $persenHadir = $totalKonfirmasi > 0 ? round(($tamuHadir / $totalKonfirmasi) * 100) : 0;
-            $persenAbsen = $totalKonfirmasi > 0 ? (100 - $persenHadir) : 0;
-
-            $rsvpSlice = $request->boolean('all_rsvps') ? $rsvpRows : $rsvpRows->take(5);
-            $recentRsvps = $rsvpSlice->map(function ($row) use ($makeInitials) {
-                $isHadir = $row->status_kehadiran === 'hadir';
-                return (object) [
-                    'id'       => $row->id,
-                    'initial'  => $makeInitials($row->nama_tamu),
-                    'name'     => $row->nama_tamu,
-                    'relation' => 'Tamu Undangan',
-                    'status'   => $isHadir ? 'hadir' : 'tidak_hadir',
-                    'pax'      => $isHadir ? $row->jumlah_tamu : 0,
-                ];
-            });
-        } else {
-            // Fallback dummy selama belum ada data RSVP untuk wedding ini
-            $totalKonfirmasi = 96;
-            $tamuHadir       = 84;
-            $berhalangan     = 12;
-            $totalPaxHadir   = 162;
-            $persenHadir     = 88;
-            $persenAbsen     = 12;
-
-            $recentRsvps = collect([
-                (object) ['id' => 1, 'initial' => 'RP', 'name' => 'Raka Pratama', 'relation' => 'Teman Kuliah', 'status' => 'hadir', 'pax' => 2],
-                (object) ['id' => 2, 'initial' => 'NP', 'name' => 'Nadia Putri', 'relation' => 'Rekan Kerja', 'status' => 'hadir', 'pax' => 1],
-                (object) ['id' => 3, 'initial' => 'DS', 'name' => 'Dimas Saputra', 'relation' => 'Keluarga Mempelai', 'status' => 'tidak_hadir', 'pax' => 0],
-                (object) ['id' => 4, 'initial' => 'AL', 'name' => 'Ayu Lestari', 'relation' => 'Sahabat SMA', 'status' => 'hadir', 'pax' => 3],
-            ])->when(!$request->boolean('all_rsvps'), fn ($c) => $c->take(3));
-        }
+        $rsvpSlice = $request->boolean('all_rsvps') ? $rsvpRows : $rsvpRows->take(5);
+        $recentRsvps = $rsvpSlice->map(function ($row) use ($makeInitials) {
+            $isHadir = $row->status_kehadiran === 'hadir';
+            return (object) [
+                'id'       => $row->id,
+                'initial'  => $makeInitials($row->nama_tamu),
+                'name'     => $row->nama_tamu,
+                'relation' => 'Tamu Undangan',
+                'status'   => $isHadir ? 'hadir' : 'tidak_hadir',
+                'pax'      => $isHadir ? $row->jumlah_tamu : 0,
+            ];
+        });
 
         // 2. Data Ucapan (difilter per wedding_id kalau user punya wedding)
         $pinnedIds = session('pinned_wishes', []);
-        $wishQuery = $weddingModel
-            ? DB::table('guestbooks')->where('wedding_id', $weddingModel->id)->orderByDesc('created_at')
-            : null;
+        $wishRows = $weddingModel
+            ? DB::table('guestbooks')->where('wedding_id', $weddingModel->id)->orderByDesc('created_at')->get()
+            : collect();
 
-        if ($wishQuery && $wishQuery->exists()) {
-            $wishRows   = $wishQuery->get();
-            $totalPesan = $wishRows->count();
+        $totalPesan = $wishRows->count();
 
-            $recentWishes = $wishRows->map(function ($row) use ($pinnedIds, $makeInitials) {
-                return (object) [
-                    'id'        => $row->id,
-                    'initials'  => $makeInitials($row->nama_tamu),
-                    'sender'    => $row->nama_tamu,
-                    'time_ago'  => $row->created_at ? Carbon::parse($row->created_at)->diffForHumans() : 'Baru saja',
-                    'message'   => $row->ucapan,
-                    'photo_url' => null,
-                    'is_pinned' => in_array($row->id, $pinnedIds),
-                ];
-            })->sortByDesc('is_pinned')->when(!$request->boolean('all_wishes'), fn ($c) => $c->take(2))->values();
-        } else {
-            // Fallback dummy selama belum ada data ucapan untuk wedding ini
-            $totalPesan = 48;
-
-            $recentWishes = collect([
-                (object) [
-                    'id'        => 1,
-                    'initials'  => 'RP',
-                    'sender'    => 'Raka Pratama',
-                    'time_ago'  => '10 menit lalu',
-                    'message'   => 'Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.',
-                    'photo_url' => null,
-                    'is_pinned' => in_array(1, $pinnedIds),
-                ],
-                (object) [
-                    'id'        => 2,
-                    'initials'  => 'NP',
-                    'sender'    => 'Nadia Putri',
-                    'time_ago'  => '1 jam lalu',
-                    'message'   => 'Happy wedding! Lancar sampai hari H ya, nggak sabar ketemu di acara!',
-                    'photo_url' => null,
-                    'is_pinned' => in_array(2, $pinnedIds),
-                ],
-                (object) [
-                    'id'        => 3,
-                    'initials'  => 'AL',
-                    'sender'    => 'Ayu Lestari',
-                    'time_ago'  => '3 jam lalu',
-                    'message'   => 'Turut berbahagia untuk kalian berdua! Semoga langgeng sampai kakek nenek.',
-                    'photo_url' => null,
-                    'is_pinned' => in_array(3, $pinnedIds),
-                ],
-            ])->sortByDesc('is_pinned')->when(!$request->boolean('all_wishes'), fn ($c) => $c->take(2))->values();
-        }
+        $recentWishes = $wishRows->map(function ($row) use ($pinnedIds, $makeInitials) {
+            return (object) [
+                'id'        => $row->id,
+                'initials'  => $makeInitials($row->nama_tamu),
+                'sender'    => $row->nama_tamu,
+                'time_ago'  => $row->created_at ? Carbon::parse($row->created_at)->diffForHumans() : 'Baru saja',
+                'message'   => $row->ucapan,
+                'photo_url' => null,
+                'is_pinned' => in_array($row->id, $pinnedIds),
+            ];
+        })->sortByDesc('is_pinned')->when(!$request->boolean('all_wishes'), fn ($c) => $c->take(2))->values();
 
         $stats = [
             'total_konfirmasi' => $totalKonfirmasi,

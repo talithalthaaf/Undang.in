@@ -1,6 +1,6 @@
 @props(['wish'])
 
-<div style="background-color: var(--peach-protein);" class="rounded-xl p-5 shadow-sm transition {{ !empty($wish->is_pinned) ? 'ring-2 ring-[#5A5B43]' : '' }}">
+<div style="background-color: var(--peach-protein); font-family: 'Plus Jakarta Sans', sans-serif;" class="rounded-xl p-5 shadow-sm transition {{ !empty($wish->is_pinned) ? 'ring-2 ring-[#5A5B43]' : '' }}">
     <div class="flex justify-between items-start gap-2">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-[#5A5B43] text-[#FFFAF2] flex items-center justify-center font-bold text-xs shrink-0">
@@ -8,7 +8,7 @@
             </div>
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <h4 class="font-bold text-xs md:text-sm text-[#3C3E2B] leading-snug">{{ $wish->sender }}</h4>
+                    <h4 style="font-family: 'Plus Jakarta Sans', sans-serif;" class="font-bold text-xs md:text-sm text-[#3C3E2B] leading-snug">{{ $wish->sender }}</h4>
                     @if(!empty($wish->is_pinned))
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#5A5B43] text-[#FFFAF2]">📌 Disematkan</span>
                     @endif
