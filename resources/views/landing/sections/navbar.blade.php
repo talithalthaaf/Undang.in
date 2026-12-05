@@ -1,9 +1,7 @@
-
 <nav class="w-full bg-[#B5B58E] px-6 py-4 md:px-12 flex items-center justify-between">
 
     {{-- nama platform --}}
-    <a href="/"
-        class="font-sans font-normal text-lg text-[#191919]">
+    <a href="/" class="font-sans font-normal text-lg text-[#191919]">
         Undang.in
     </a>
 
@@ -16,7 +14,7 @@
         </a>
 
         <a href="{{ route('register') }}"
-            class="font-sans font-normal text-base bg-[#8F8E6C] text-[#F7F5EE] px-6 py-1.5 rounded-full hover:bg-[#747451] transition-colors duration-300">
+            class="font-sans font-normal text-base bg-[#DDB9AA] text-[#191919] px-6 py-1.5 rounded-full hover:bg-[#CFA899] transition-colors duration-300">
             Daftar
         </a>
 
