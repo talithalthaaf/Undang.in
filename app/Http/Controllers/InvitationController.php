@@ -10,7 +10,7 @@ class InvitationController extends Controller
 {
     public function show($slug)
     {
-        // 1. Ambil data pernikahan dari database berdasarkan slug
+        // 1. Ambil data pernikahan berdasarkan slug
         $wedding = Wedding::where('slug', $slug)->first();
 
         // 2. Jika undangan tidak ditemukan, tampilkan 404
@@ -18,15 +18,19 @@ class InvitationController extends Controller
             abort(404, 'Undangan tidak ditemukan');
         }
 
-        // 3. Ambil data ucapan dari database berdasarkan ID pernikahan
-        // (latest() artinya urutkan dari yang paling baru)
-        $ucapanTamu = Guestbook::where('wedding_id', $wedding->id)->latest()->get();
+        // 3. Ambil data ucapan tamu berdasarkan ID pernikahan
+        $guestbooks = Guestbook::where('wedding_id', $wedding->id)
+            ->latest()
+            ->get();
 
-        // 4. Pilih template berdasarkan pilihan pengantin di form
+        // Gunakan dua nama variabel agar kompatibel dengan kedua template
+        $ucapanTamu = $guestbooks;
+
+        // 4. Tampilkan template sesuai pilihan pengantin
         if ($wedding->template == 'whimsical') {
-            return view('invitation.whimsical', compact('wedding', 'ucapanTamu'));
-        } else {
-            return view('invitation.minimalist', compact('wedding', 'ucapanTamu'));
+            return view('invitation.whimsical', compact('wedding', 'guestbooks', 'ucapanTamu'));
         }
+
+        return view('invitation.minimalist', compact('wedding', 'guestbooks', 'ucapanTamu'));
     }
 }
