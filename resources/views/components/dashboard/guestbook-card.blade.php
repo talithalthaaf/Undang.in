@@ -9,7 +9,7 @@
             <div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <h4 class="font-bold text-xs md:text-sm text-[#3C3E2B] leading-snug">{{ $wish->sender }}</h4>
-                     @if(!empty($wish->is_pinned))
+                    @if(!empty($wish->is_pinned))
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#5A5B43] text-[#FFFAF2]">📌 Disematkan</span>
                     @endif
                 </div>
@@ -18,15 +18,25 @@
         </div>
 
         {{-- Tombol Pin & Hapus --}}
-        <div class="flex items-center gap-2 text-xs text-[#818263]">
+        <div class="flex items-center gap-1.5 text-xs text-[#818263]">
             <form action="{{ route('wishes.pin', $wish->id) }}" method="POST">
                 @csrf
-                <button type="submit" title="{{ !empty($wish->is_pinned) ? 'Lepas Sematan' : 'Sematkan Ucapan' }}" class="transition cursor-pointer {{ !empty($wish->is_pinned) ? 'opacity-100 scale-110' : 'opacity-45 hover:opacity-100' }}">📌</button>
+                <button type="submit"
+                        aria-label="{{ !empty($wish->is_pinned) ? 'Lepas sematan ucapan dari ' . $wish->sender : 'Sematkan ucapan dari ' . $wish->sender }}"
+                        title="{{ !empty($wish->is_pinned) ? 'Lepas Sematan' : 'Sematkan Ucapan' }}"
+                        class="w-9 h-9 rounded-lg flex items-center justify-center transition cursor-pointer hover:bg-[#FFFAF2]/60 {{ !empty($wish->is_pinned) ? 'opacity-100 scale-105' : 'opacity-60 hover:opacity-100' }}">
+                    📌
+                </button>
             </form>
-            <form action="{{ route('wishes.destroy', $wish->id) }}" method="POST">
+            <form action="{{ route('wishes.destroy', $wish->id) }}" method="POST" onsubmit="return confirm('Hapus ucapan dari {{ addslashes($wish->sender) }}?');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" title="Hapus Ucapan" class="hover:text-[#a64f42] transition cursor-pointer">🗑️</button>
+                <button type="submit"
+                        aria-label="Hapus ucapan dari {{ $wish->sender }}"
+                        title="Hapus Ucapan"
+                        class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-[#F8E2DC] hover:text-[#a64f42] transition cursor-pointer">
+                    🗑️
+                </button>
             </form>
         </div>
     </div>
