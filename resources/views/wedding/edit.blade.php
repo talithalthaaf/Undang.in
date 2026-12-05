@@ -433,28 +433,40 @@
             </div>
 
             <div id="love-story-list" class="space-y-4">
-                @php
-                    $stories = old('stories', $wedding->love_stories ?: [['year' => '', 'title' => '', 'story' => '']]);
-                @endphp
-                @foreach($stories as $i => $item)
-                <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#DCD5C7] space-y-3">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block text-xs font-medium mb-1">Tahun / Momen</label>
-                            <input type="text" name="stories[{{ $i }}][year]" value="{{ $item['year'] ?? '' }}" placeholder="2022" class="form-input">
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-medium mb-1">Judul Cerita</label>
-                            <input type="text" name="stories[{{ $i }}][title]" value="{{ $item['title'] ?? '' }}" placeholder="Pertama Kali Bertemu" class="form-input">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium mb-1">Deskripsi Singkat</label>
-                        <textarea name="stories[{{ $i }}][story]" rows="2" placeholder="Ceritakan kisah singkatnya..." class="form-input">{{ $item['story'] ?? '' }}</textarea>
-                    </div>
-                </div>
-                @endforeach
+             @php
+                $stories = old('stories', $wedding->love_stories ?: [['year' => '', 'title' => '', 'story' => '']]);
+             @endphp
+             @foreach($stories as $i => $item)
+            <div class="story-item p-4 rounded-xl bg-[#FAF7F2] border border-[#DCD5C7] space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="story-label text-[11px] font-bold text-[#747451]">Momen #{{ $i + 1 }}</span>
+                  <button type="button"
+                            onclick="removeStoryRow(this)"
+                           class="text-[11px] font-semibold text-[#a64f42] hover:underline flex items-center gap-1 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Hapus
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+                <label class="block text-xs font-medium mb-1">Tahun / Momen</label>
+                <input type="text" name="stories[{{ $i }}][year]" value="{{ $item['year'] ?? '' }}" placeholder="2022" class="form-input">
             </div>
+            <div class="md:col-span-2">
+                <label class="block text-xs font-medium mb-1">Judul Cerita</label>
+                <input type="text" name="stories[{{ $i }}][title]" value="{{ $item['title'] ?? '' }}" placeholder="Pertama Kali Bertemu" class="form-input">
+            </div>
+        </div>
+        <div>
+                 <label class="block text-xs font-medium mb-1">Deskripsi Singkat</label>
+                 <textarea name="stories[{{ $i }}][story]" rows="2" placeholder="Ceritakan kisah singkatnya..." class="form-input">{{ $item['story'] ?? '' }}</textarea>
+             </div>
+        </div>
+         @endforeach
+     </div>
 
             <div class="mt-6 flex justify-end">
                 <button type="submit" class="btn-primary px-5 py-2 rounded-full text-xs font-medium flex items-center gap-2">
@@ -576,32 +588,76 @@
     </main>
 
     <script>
-        @php
-            $safeStories = $wedding->love_stories ?: [['year' => '', 'title' => '', 'story' => '']];
-        @endphp
-        let storyCounter = {{ count($safeStories) }};
+        function reindexStories() {
+            const items = document.querySelectorAll('#love-story-list .story-item');
+            items.forEach((item, index) => {
+                const label = item.querySelector('.story-label');
+                if (label) {
+                    label.textContent = `Momen #${index + 1}`;
+                }
+
+                const yearInput = item.querySelector('input[name*="[year]"]');
+                const titleInput = item.querySelector('input[name*="[title]"]');
+                const storyTextarea = item.querySelector('textarea[name*="[story]"]');
+
+                if (yearInput) yearInput.name = `stories[${index}][year]`;
+                if (titleInput) titleInput.name = `stories[${index}][title]`;
+                if (storyTextarea) storyTextarea.name = `stories[${index}][story]`;
+            });
+        }
 
         function addStoryRow() {
             const list = document.getElementById('love-story-list');
+            const index = list.querySelectorAll('.story-item').length;
+
             const row = `
-                <div class="p-4 rounded-xl bg-[#FAF7F2] border border-[#DCD5C7] space-y-3">
+                <div class="story-item p-4 rounded-xl bg-[#FAF7F2] border border-[#DCD5C7] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="story-label text-[11px] font-bold text-[#747451]">Momen #${index + 1}</span>
+                        <button type="button"
+                                onclick="removeStoryRow(this)"
+                                class="text-[11px] font-semibold text-[#a64f42] hover:underline flex items-center gap-1 cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                            Hapus
+                        </button>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div>
                             <label class="block text-xs font-medium mb-1">Tahun / Momen</label>
-                            <input type="text" name="stories[${storyCounter}][year]" placeholder="2024" class="form-input">
+                            <input type="text" name="stories[${index}][year]" placeholder="2024" class="form-input">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-medium mb-1">Judul Cerita</label>
-                            <input type="text" name="stories[${storyCounter}][title]" placeholder="Lamaran" class="form-input">
+                            <input type="text" name="stories[${index}][title]" placeholder="Lamaran" class="form-input">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Deskripsi Singkat</label>
-                        <textarea name="stories[${storyCounter}][story]" rows="2" placeholder="Ceritakan kisah singkatnya..." class="form-input"></textarea>
+                        <textarea name="stories[${index}][story]" rows="2" placeholder="Ceritakan kisah singkatnya..." class="form-input"></textarea>
                     </div>
                 </div>`;
+
             list.insertAdjacentHTML('beforeend', row);
-            storyCounter++;
+            reindexStories();
+        }
+
+        function removeStoryRow(button) {
+            const list = document.getElementById('love-story-list');
+            const items = list.querySelectorAll('.story-item');
+            const currentItem = button.closest('.story-item');
+
+            if (!currentItem) return;
+
+            if (items.length > 1) {
+                currentItem.remove();
+                reindexStories();
+            } else {
+                currentItem.querySelectorAll('input, textarea').forEach(el => {
+                    el.value = '';
+                });
+            }
         }
     </script>
 </body>
