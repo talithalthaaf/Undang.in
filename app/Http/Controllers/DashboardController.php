@@ -18,10 +18,11 @@ class DashboardController extends Controller
         return implode(' ', array_slice($parts, 0, 2));
     }
 
-    private function formatCoupleName(?Wedding $weddingModel): string
+    private function formatCoupleName(?Wedding $weddingModel, ?string $fallbackUserName = null): string
     {
         if (!$weddingModel) {
-            return 'Nama Pengantin';
+            $cleanUser = trim((string) $fallbackUserName);
+            return $cleanUser !== '' ? $this->firstTwoWords($cleanUser) : '';
         }
 
         $rawCouple = $weddingModel->couple_name
@@ -32,7 +33,8 @@ class DashboardController extends Controller
             );
 
         if ($rawCouple === '') {
-            return 'Nama Pengantin';
+            $cleanUser = trim((string) $fallbackUserName);
+            return $cleanUser !== '' ? $this->firstTwoWords($cleanUser) : '';
         }
 
         $sides = preg_split('/\s*&\s*|\s+dan\s+/i', $rawCouple);
@@ -42,25 +44,23 @@ class DashboardController extends Controller
             $sides
         )));
 
-        return !empty($shortSides)
-            ? implode(' & ', $shortSides)
-            : 'Nama Pengantin';
+        return !empty($shortSides) ? implode(' & ', $shortSides) : '';
     }
 
     public function index(Request $request)
     {
         // 1. Ambil wedding milik akun yang sedang login
         $user = Auth::user();
-        $wedding = $user->wedding;
+        $wedding = $user?->wedding;
 
         if (!$wedding) {
             return redirect()->route('wedding.edit');
         }
 
         // Format nama pasangan untuk dashboard
-        $wedding->couple_name = $this->formatCoupleName($wedding);
+        $wedding->couple_name = $this->formatCoupleName($wedding, $user?->name);
 
-        // Format tanggal dan waktu acara
+        // Format tanggal dan waktu acara (kosongkan jika belum diatur)
         $rawDate = $wedding->resepsi_date
             ?? $wedding->event_date
             ?? $wedding->wedding_date
@@ -81,7 +81,7 @@ class DashboardController extends Controller
 
         $wedding->event_date = $rawDate
             ? Carbon::parse($rawDate)->locale('id')->translatedFormat('l, d F Y') . $timeText
-            : 'Tanggal belum diatur';
+            : '';
 
         // Session pin dipisahkan berdasarkan wedding
         $pinSessionKey = 'pinned_wishes_' . $wedding->id;
@@ -119,7 +119,7 @@ class DashboardController extends Controller
             ->where('status_kehadiran', 'tidak_hadir')
             ->count();
 
-        $totalPaxHadir = $rsvpRows
+        $totalPaxHadir = (int) $rsvpRows
             ->where('status_kehadiran', 'hadir')
             ->sum('jumlah_tamu');
 
@@ -221,7 +221,7 @@ class DashboardController extends Controller
     // 6. Pin / Unpin ucapan
     public function togglePin($id)
     {
-        $wedding = Auth::user()->wedding;
+        $wedding = Auth::user()?->wedding;
 
         if (!$wedding) {
             abort(404);
@@ -260,7 +260,7 @@ class DashboardController extends Controller
     // 7. Hapus ucapan
     public function destroyWish($id)
     {
-        $wedding = Auth::user()->wedding;
+        $wedding = Auth::user()?->wedding;
 
         if (!$wedding) {
             abort(404);
