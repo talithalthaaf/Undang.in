@@ -12,7 +12,7 @@
 
         {{-- tombol masuk --}}
         <a href="{{ route('login') }}"
-            class="inline-flex items-center justify-center font-sans font-normal text-sm md:text-base text-[#191919] border border-[#747451] px-5 md:px-6 py-2 rounded-full hover:bg-[#747451] hover:text-white transition-all duration-300">
+            class="inline-flex items-center justify-center font-sans font-normal text-sm md:text-base bg-[#FFF4F1] text-[#191919] px-5 md:px-6 py-2 rounded-full hover:bg-[#F2E5E1] transition-all duration-300">
             Masuk
         </a>
 
