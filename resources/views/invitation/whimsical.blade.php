@@ -808,7 +808,10 @@
                         RSVP &amp; Doa Restu
                     </h2>
 
-                    <form id="rsvpForm" class="flex flex-col gap-gutter-md">
+                    <form id="rsvpForm"
+                        action="{{ Route::has('rsvp.store') ? route('rsvp.store', $wedding->id) : '#' }}"
+                        method="POST" class="flex flex-col gap-gutter-md">
+                        @csrf
 
                         <label class="flex flex-col gap-gutter-xs">
                             <span class="font-label text-label-lg text-primary">Nama</span>
@@ -867,40 +870,28 @@
                     </h2>
 
                     <div id="wishesList" class="flex flex-col gap-gutter-md">
-
-                        <article class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
-
-                            <div class="flex items-center gap-1.5 mb-gutter-xs">
-                                <span class="material-symbols-outlined text-blush-deep text-title-md"
-                                    aria-hidden="true">local_florist</span>
-                                <span class="font-title text-title-md text-primary min-w-0">Tamu Undangan</span>
-                            </div>
-
-                            <p class="font-body text-body-md text-on-surface-variant">
-                                Selamat menempuh hidup baru {{ $wedding->bride_nickname }} &amp;
-                                {{ $wedding->groom_nickname }}! Semoga selalu bahagia dan diberkahi.
-                            </p>
-
-                        </article>
-
-                        <article
-                            class="bg-surface-container-low border border-butter-mid rounded-lg p-gutter-md shadow-sm">
-
-                            <div class="flex items-center gap-1.5 mb-gutter-xs">
-                                <span class="material-symbols-outlined text-blush-deep text-title-md"
-                                    aria-hidden="true">local_florist</span>
-                                <span class="font-title text-title-md text-primary min-w-0">Keluarga dan Sahabat</span>
-                            </div>
-
-                            <p class="font-body text-body-md text-on-surface-variant">
-                                Turut berbahagia atas pernikahan kalian. Semoga perjalanan baru ini dipenuhi cinta dan
-                                kebahagiaan.
-                            </p>
-
-                        </article>
-
+                        @if (isset($ucapanTamu) && count($ucapanTamu) > 0)
+                            @foreach ($ucapanTamu as $ucapan)
+                                <article
+                                    class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
+                                    <div class="flex items-center gap-1.5 mb-gutter-xs">
+                                        <span class="material-symbols-outlined text-blush-deep text-title-md"
+                                            aria-hidden="true">local_florist</span>
+                                        <span
+                                            class="font-title text-title-md text-primary min-w-0">{{ $ucapan->nama_tamu }}</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-on-surface-variant">{{ $ucapan->ucapan }}
+                                    </p>
+                                </article>
+                            @endforeach
+                        @else
+                            <p class="font-body text-body-md text-center text-gray-500 py-4">Belum ada ucapan. Jadilah
+                                yang pertama!</p>
+                        @endif
                     </div>
+
                 </div>
+            </div>
 
             </div>
         </section>
@@ -1061,50 +1052,6 @@
             tick();
             setInterval(tick, 1000);
         })();
-
-        // rsvp sementara di sisi frontend
-        document.getElementById('rsvpForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-
-            const name = document.getElementById('rsvpName').value.trim();
-            const message = document.getElementById('rsvpMessage').value.trim();
-
-            if (!name || !message) {
-                return;
-            }
-
-            const card = document.createElement('article');
-
-            card.className = 'bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm';
-
-            const header = document.createElement('div');
-            header.className = 'flex items-center gap-1.5 mb-gutter-xs';
-
-            const icon = document.createElement('span');
-            icon.className = 'material-symbols-outlined text-blush-deep text-title-md';
-            icon.textContent = 'local_florist';
-
-            const guestName = document.createElement('span');
-            guestName.className = 'font-title text-title-md text-primary min-w-0';
-            guestName.textContent = name;
-
-            const guestMessage = document.createElement('p');
-            guestMessage.className = 'font-body text-body-md text-on-surface-variant';
-            guestMessage.textContent = message;
-
-            header.appendChild(icon);
-            header.appendChild(guestName);
-
-            card.appendChild(header);
-            card.appendChild(guestMessage);
-
-            const list = document.getElementById('wishesList');
-            list.insertBefore(card, list.firstChild);
-
-            document.getElementById('rsvpSuccess').classList.remove('hidden');
-
-            this.reset();
-        });
     </script>
 
 </body>

@@ -4,10 +4,11 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\WeddingController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RsvpController;
 
 // 1. LANDING PAGE (Sementara pakai welcome dulu biar aman)
 Route::get('/', function () {
-    return view('landing.index'); 
+    return view('landing.index');
 });
 
 // 2. AUTH (Login & Register)
@@ -41,3 +42,7 @@ Route::middleware(['auth'])->group(function () {
 // 4. HALAMAN TAMU 
 use App\Http\Controllers\InvitationController;
 Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
+
+// 5. RSVP TAMU
+Route::post('/undangan/{weddingId}/rsvp', [RsvpController::class, 'store'])
+    ->name('rsvp.store');
