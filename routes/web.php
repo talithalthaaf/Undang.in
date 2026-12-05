@@ -1,30 +1,40 @@
-
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\WeddingController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\InvitationController;
+use Illuminate\Support\Facades\Route;
 
-// 1. LANDING PAGE
+// 1. landing page
 Route::get('/', function () {
     return view('landing.index');
 });
 
-// 2. AUTH (Login & Register)
+// 2. auth
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
     Route::post('/register', [RegisteredUserController::class, 'store'])->name('register.store');
+
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
 });
 
+// 3. logout
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-// 3. FORM WEDDING (Wajib Login)
+// 4. dashboard dan editor wedding
 Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::post('/dashboard/wishes/{id}/pin', [DashboardController::class, 'togglePin'])
+        ->name('wishes.pin');
+
+    Route::delete('/dashboard/wishes/{id}', [DashboardController::class, 'destroyWish'])
+        ->name('wishes.destroy');
+
     Route::get('/wedding/edit', [WeddingController::class, 'edit'])->name('wedding.edit');
     Route::post('/wedding/couple', [WeddingController::class, 'updateCouple'])->name('wedding.update.couple');
     Route::post('/wedding/event', [WeddingController::class, 'updateEvent'])->name('wedding.update.event');
@@ -37,9 +47,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/wedding/dashboard', [WeddingController::class, 'dashboard'])->name('wedding.dashboard');
 });
 
-// 4. HALAMAN TAMU
+// 5. halaman undangan tamu
 Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
 
-// 5. PROSES RSVP DAN GUESTBOOK
+// 6. proses RSVP dan guestbook
 Route::post('/undangan/{weddingId}/rsvp', [RsvpController::class, 'store'])
     ->name('rsvp.store');

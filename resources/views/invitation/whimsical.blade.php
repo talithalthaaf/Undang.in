@@ -809,6 +809,7 @@
                     </h2>
 
 
+
 <form id="rsvpForm"
     action="{{ route('rsvp.store', ['weddingId' => $wedding->id]) }}"
     method="POST"
@@ -874,6 +875,7 @@
                         Ucapan &amp; Doa Hangat
                     </h2>
 
+
                   <div id="wishesList" class="flex flex-col gap-gutter-md">
     @forelse ($guestbooks as $guestbook)
         <article class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
@@ -896,7 +898,30 @@
         </p>
     @endforelse
 </div>  
+
+                    <div id="wishesList" class="flex flex-col gap-gutter-md">
+                        @if (isset($ucapanTamu) && count($ucapanTamu) > 0)
+                            @foreach ($ucapanTamu as $ucapan)
+                                <article
+                                    class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
+                                    <div class="flex items-center gap-1.5 mb-gutter-xs">
+                                        <span class="material-symbols-outlined text-blush-deep text-title-md"
+                                            aria-hidden="true">local_florist</span>
+                                        <span
+                                            class="font-title text-title-md text-primary min-w-0">{{ $ucapan->nama_tamu }}</span>
+                                    </div>
+                                    <p class="font-body text-body-md text-on-surface-variant">{{ $ucapan->ucapan }}
+                                    </p>
+                                </article>
+                            @endforeach
+                        @else
+                            <p class="font-body text-body-md text-center text-gray-500 py-4">Belum ada ucapan. Jadilah
+                                yang pertama!</p>
+                        @endif
+                    </div>
+
                 </div>
+            </div>
 
             </div>
         </section>
@@ -1058,6 +1083,7 @@
             setInterval(tick, 1000);
         })();
 
+
             // Mengatur jumlah tamu berdasarkan status kehadiran
         (function() {
             const status = document.getElementById('rsvpStatus');
@@ -1079,6 +1105,7 @@
 
             aturJumlahTamu();
         })();
+
     </script>
 
 </body>

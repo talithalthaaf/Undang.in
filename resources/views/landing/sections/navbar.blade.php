@@ -8,17 +8,20 @@
     </a>
 
     {{-- menu navigasi --}}
-    <div class="flex items-center gap-6 md:gap-8">
+    <div class="flex items-center gap-3 md:gap-4">
 
+        {{-- tombol masuk --}}
         <a href="{{ route('login') }}"
-            class="font-sans font-normal text-base text-[#191919] hover:text-white transition-colors duration-300">
+            class="inline-flex items-center justify-center font-sans font-normal text-sm md:text-base bg-[#FFF4F1] text-[#191919] px-5 md:px-6 py-2 rounded-full hover:bg-[#F2E5E1] transition-all duration-300">
             Masuk
         </a>
 
+        {{-- tombol daftar --}}
         <a href="{{ route('register') }}"
-            class="font-sans font-normal text-base bg-[#8F8E6C] text-[#F7F5EE] px-6 py-1.5 rounded-full hover:bg-[#747451] transition-colors duration-300">
+            class="inline-flex items-center justify-center font-sans font-normal text-sm md:text-base bg-[#DDB9AA] text-[#191919] px-5 md:px-6 py-2 rounded-full hover:bg-[#CFA899] transition-all duration-300">
             Daftar
         </a>
 
     </div>
+
 </nav>
