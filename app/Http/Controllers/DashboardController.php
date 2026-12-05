@@ -201,12 +201,14 @@ class DashboardController extends Controller
                     'totalTanggapan' => $stats['total_tanggapan'],
                 ])->render(),
 
-                'wishes_html' => $recentWishes
-                    ->map(fn ($wish) => view(
-                        'components.dashboard.guestbook-card',
-                        compact('wish')
-                    )->render())
-                    ->implode(''),
+                'wishes_html' => $recentWishes->isNotEmpty()
+    ? $recentWishes
+        ->map(fn ($wish) => view(
+            'components.dashboard.guestbook-card',
+            compact('wish')
+        )->render())
+        ->implode('')
+    : '<div style="background-color: var(--oat-latte); font-family: \'Plus Jakarta Sans\', sans-serif;" class="rounded-2xl p-6 text-center text-xs md:text-sm text-[#6E6F52]">Belum ada ucapan dari tamu.</div>',
             ]);
         }
 
