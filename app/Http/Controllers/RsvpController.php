@@ -9,7 +9,7 @@ use App\Models\Guestbook;
 
 class RsvpController extends Controller
 {
-      public function store(Request $request, $weddingId)
+    public function store(Request $request, $weddingId)
     {
         // 1. Validasi seluruh data formulir
         $data = $request->validate([

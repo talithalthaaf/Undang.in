@@ -44,7 +44,7 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/wedding/photo/{index}', [WeddingController::class, 'deletePhoto'])->name('wedding.delete.photo');
     Route::post('/wedding/template', [WeddingController::class, 'updateTemplate'])->name('wedding.update.template');
     Route::post('/wedding/generate-link', [WeddingController::class, 'generateLink'])->name('wedding.generate.link');
-    Route::get('/wedding/dashboard', [WeddingController::class, 'dashboard'])->name('wedding.dashboard');
+    Route::get('/preview', [WeddingController::class, 'preview'])->name('wedding.preview');
 });
 
 // 5. halaman undangan tamu

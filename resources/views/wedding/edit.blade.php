@@ -5,39 +5,186 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengaturan dan Data Pernikahan - Undang.in</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF7F2; color: #2B2A27; }
-        .font-serif-display { font-family: 'Inknut Antiqua', serif; }
-        .card-surface { background-color: #F2ECE1; border-radius: 16px; }
-        .btn-primary { background-color: #7A795E; color: #FFFFFF; transition: background-color 0.2s; }
-        .btn-primary:hover { background-color: #65644D; }
-        .form-input { background-color: #FFFFFF; border: 1px solid #DCD5C7; border-radius: 8px; padding: 10px 14px; width: 100%; font-size: 13.5px; color: #2B2A27; }
-        .form-input::placeholder { color: #A6A095; }
-        .form-input:focus { outline: none; border-color: #7A795E; }
+        body, p, label, input, textarea, select, table, th, td {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #FFF4F1;
+            color: #191919;
+        }
+
+        h1, h2, h3, button, .btn-primary, .btn-secondary,
+        header, nav, header a, header span, header div, header button {
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .card-surface p,
+        .card-surface span,
+        .card-surface label,
+        .card-surface input,
+        .card-surface textarea,
+        .card-surface select,
+        .card-surface table,
+        .card-surface th,
+        .card-surface td {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .card-surface h2,
+        .card-surface h3,
+        .card-surface button,
+        .card-surface .btn-primary,
+        .card-surface .btn-secondary {
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .card-surface {
+            background-color: #F2ECE1;
+            border-radius: 16px;
+        }
+
+        .btn-primary {
+            background-color: #DDB9AA;
+            color: #191919;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #CFA899;
+        }
+
+        .btn-secondary {
+            background-color: #747451;
+            color: #FFFFFF;
+            transition: background-color 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #5c5c40;
+        }
+
+        .form-input {
+            background-color: #FFFFFF;
+            border: 1px solid #DCD5C7;
+            border-radius: 8px;
+            padding: 10px 14px;
+            width: 100%;
+            font-size: 13.5px;
+            color: #2B2A27;
+        }
+        .form-input::placeholder {
+            color: #A6A095;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #B5B58E;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-24">
 
-    <header class="bg-[#7A795E] text-white px-6 md:px-12 py-4 flex justify-between items-center">
-        <nav class="flex items-center space-x-8 text-sm font-serif-display">
-            <a href="{{ url('/dashboard') }}" class="text-white/80 hover:text-white">Dashboard</a>
-            <a href="{{ route('wedding.edit') }}" class="font-bold underline underline-offset-4">Edit Undangan</a>
+    <header>
+        <nav class="w-full bg-[#B5B58E] px-6 py-4 md:px-12 flex flex-wrap items-center justify-between gap-4 shadow-sm text-[#191919]">
+            <div class="flex items-center gap-6 md:gap-8">
+                <a href="{{ url('/') }}" class="font-normal text-lg text-[#191919]">
+                    Undang.in
+                </a>
+
+                @auth
+                    <div class="flex items-center gap-5 md:gap-7 text-xs md:text-sm font-medium text-[#191919]">
+                        <a href="{{ route('dashboard') }}"
+                           class="{{ request()->routeIs('dashboard') ? 'underline underline-offset-4 font-semibold' : 'opacity-80 hover:opacity-100 transition' }}">
+                            Dashboard
+                        </a>
+                        <a href="{{ route('wedding.edit') }}"
+                           class="{{ request()->routeIs('wedding.edit') ? 'underline underline-offset-4 font-semibold' : 'opacity-80 hover:opacity-100 transition' }}">
+                            Edit Undangan
+                        </a>
+                    </div>
+                @endauth
+            </div>
+
+            @auth
+                @php
+                    $userName = Auth::user()->name ?? 'Alya Dhamierea';
+                    $parts = array_values(array_filter(preg_split('/\s+/', trim($userName))));
+                    $shortUserName = implode(' ', array_slice($parts, 0, 2));
+                    $initials = count($parts) >= 2
+                        ? strtoupper(mb_substr($parts[0], 0, 1) . mb_substr($parts[1], 0, 1))
+                        : strtoupper(mb_substr($userName, 0, 2));
+                @endphp
+
+                <div class="relative flex items-center gap-3" id="profileDropdownWrapper">
+                    <button type="button"
+                            id="profileDropdownBtn"
+                            aria-expanded="false"
+                            aria-controls="profileDropdownMenu"
+                            class="inline-flex items-center gap-2.5 rounded-full bg-[#FFF4F1] hover:bg-[#F2E5E1] px-3.5 py-1.5 text-xs md:text-sm text-[#191919] transition cursor-pointer">
+                        <span class="w-7 h-7 rounded-full bg-[#DDB9AA] flex items-center justify-center text-xs font-bold text-[#191919]">
+                            {{ $initials }}
+                        </span>
+                        <span class="font-medium max-w-[160px] truncate">{{ $shortUserName }}</span>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+
+                    <div id="profileDropdownMenu" class="hidden absolute right-0 top-full pt-1.5 w-48 z-50">
+                        <div class="rounded-xl shadow-lg border border-[#DCD4C1] py-2 bg-[#FFFAF2]">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="w-full text-left px-4 py-2.5 text-xs text-[#a64f42] hover:bg-[#EFD7CF]/50 font-semibold cursor-pointer">
+                                    Keluar Akun
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @else
+                <div class="flex items-center gap-3 md:gap-4">
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center text-sm md:text-base bg-[#FFF4F1] text-[#191919] px-5 md:px-6 py-2 rounded-full hover:bg-[#F2E5E1] transition-all duration-300">
+                        Masuk
+                    </a>
+                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center text-sm md:text-base bg-[#DDB9AA] text-[#191919] px-5 md:px-6 py-2 rounded-full hover:bg-[#CFA899] transition-all duration-300">
+                        Daftar
+                    </a>
+                </div>
+            @endauth
         </nav>
-        <div class="flex items-center space-x-2.5 text-sm">
-            <span class="w-6 h-6 rounded-full bg-[#D8D2C5] inline-block"></span>
-            <span>{{ Auth::user()->name ?? 'Alya Dhamierea' }}</span>
-            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </div>
     </header>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('profileDropdownBtn');
+            const menu = document.getElementById('profileDropdownMenu');
+            const wrapper = document.getElementById('profileDropdownWrapper');
+
+            if (btn && menu && wrapper) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isHidden = menu.classList.contains('hidden');
+                    menu.classList.toggle('hidden', !isHidden);
+                    btn.setAttribute('aria-expanded', String(isHidden));
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!wrapper.contains(e.target)) {
+                        menu.classList.add('hidden');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    </script>
+
     <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
-        <h1 class="font-serif-display text-3xl md:text-[34px] font-bold text-[#1E1D1B] tracking-tight">Pengaturan dan Data Pernikahan</h1>
+        <h1 class="text-3xl md:text-[34px] font-bold text-[#1E1D1B] tracking-tight">Pengaturan dan Data Pernikahan</h1>
         <p class="text-[13px] text-[#6E6A61] mt-1.5">Lengkapi informasi pernikahan anda untuk ditampilkan otomatis pada template undangan digital</p>
 
         <div class="flex items-center justify-between my-10 px-2 md:px-6">
             <div class="flex items-center space-x-3">
-               <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-serif-display font-bold">1</div>
+                <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-bold">1</div>
                 <div>
                     <p class="text-xs font-bold text-[#1E1D1B]">Data Pengantin</p>
                     <p class="text-[11px] text-[#8C877D]">Profil dan Keluarga</p>
@@ -45,7 +192,7 @@
             </div>
             <div class="hidden sm:block flex-1 h-[1px] bg-[#DCD5C7] mx-4"></div>
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-serif-display font-bold">2</div>
+                <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-bold">2</div>
                 <div>
                     <p class="text-xs font-bold text-[#1E1D1B]">Detail Acara</p>
                     <p class="text-[11px] text-[#8C877D]">Waktu dan Tempat</p>
@@ -53,7 +200,7 @@
             </div>
             <div class="hidden sm:block flex-1 h-[1px] bg-[#DCD5C7] mx-4"></div>
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-serif-display font-bold">3</div>
+                <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-bold">3</div>
                 <div>
                     <p class="text-xs font-bold text-[#1E1D1B]">Galeri Foto</p>
                     <p class="text-[11px] text-[#8C877D]">Galeri foto prewedding</p>
@@ -63,7 +210,7 @@
 
         {{-- Flash Notification --}}
         @if(session('success'))
-            <div class="mb-6 px-4 py-3 rounded-xl bg-[#E4ECE1] border border-[#7A795E] text-[#2F3B2B] text-xs font-medium flex items-center gap-2">
+            <div class="mb-6 px-4 py-3 rounded-xl bg-[#E4ECE1] border border-[#747451] text-[#2F3B2B] text-xs font-medium flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#2F3B2B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                 {{ session('success') }}
             </div>
@@ -92,10 +239,10 @@
             @csrf
             <div class="flex items-start space-x-4 mb-6">
                 <div class="mt-1">
-                    <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 </div>
                 <div>
-                    <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Data kedua mempelai</h2>
+                    <h2 class="text-lg font-bold text-[#1E1D1B]">Data kedua mempelai</h2>
                     <p class="text-xs text-[#7D786E]">Informasi lengkap calon mempelai dan orang tua</p>
                 </div>
             </div>
@@ -117,7 +264,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Orang Tua / Wali</label>
-                        <input type="text" name="groom_parents" value="{{ old('groom_parents', $wedding->groom_parents) }}" placeholder="Contoh:Putra pertama dari Bapak Bambang Wijaya & Ibu Ratna" class="form-input" required>
+                        <input type="text" name="groom_parents" value="{{ old('groom_parents', $wedding->groom_parents) }}" placeholder="Contoh: Putra pertama dari Bapak Bambang Wijaya & Ibu Ratna" class="form-input" required>
                     </div>
                 </div>
 
@@ -129,7 +276,7 @@
                     </h3>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Lengkap & Gelar</label>
-                        <input type="text" name="bride_name" value="{{ old('bride_name', $wedding->bride_name) }}" placeholder="Contoh:Alya Dhamierea, S.Kom." class="form-input" required>
+                        <input type="text" name="bride_name" value="{{ old('bride_name', $wedding->bride_name) }}" placeholder="Contoh: Alya Dhamierea, S.Kom." class="form-input" required>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Panggilan</label>
@@ -155,10 +302,10 @@
             @csrf
             <div class="flex items-start space-x-4 mb-6">
                 <div class="mt-1">
-                    <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 </div>
                 <div>
-                    <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Waktu dan Lokasi Acara</h2>
+                    <h2 class="text-lg font-bold text-[#1E1D1B]">Waktu dan Lokasi Acara</h2>
                     <p class="text-xs text-[#7D786E]">Detail pelaksanaan akad dan resepsi pernikahan</p>
                 </div>
             </div>
@@ -217,7 +364,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Alamat Lengkap Venue</label>
-                    <input type="text" name="resepsi_address" value="{{ old('resepsi_address', $wedding->resepsi_address) }}" placeholder="Contoh:Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
+                    <input type="text" name="resepsi_address" value="{{ old('resepsi_address', $wedding->resepsi_address) }}" placeholder="Contoh: Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Tautan Google Maps</label>
@@ -238,10 +385,10 @@
             @csrf
             <div class="flex items-start space-x-4 mb-6">
                 <div class="mt-1">
-                    <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
                 <div>
-                    <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Catatan Tambahan & Ketentuan</h2>
+                    <h2 class="text-lg font-bold text-[#1E1D1B]">Catatan Tambahan & Ketentuan</h2>
                     <p class="text-xs text-[#7D786E]">Busana dan Petunjuk Kehadiran Tamu Undangan</p>
                 </div>
             </div>
@@ -272,14 +419,14 @@
             <div class="flex items-start justify-between mb-6">
                 <div class="flex items-start space-x-4">
                     <div class="mt-1">
-                        <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
                     </div>
                     <div>
-                        <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Cerita Cinta / Love Story <span class="text-xs font-sans font-normal text-[#7D786E]">(Opsional)</span></h2>
+                        <h2 class="text-lg font-bold text-[#1E1D1B]">Cerita Cinta / Love Story <span class="text-xs font-normal text-[#7D786E]">(Opsional)</span></h2>
                         <p class="text-xs text-[#7D786E]">Kisah perjalanan cinta kedua mempelai</p>
                     </div>
                 </div>
-                <button type="button" onclick="addStoryRow()" class="text-xs font-medium text-[#7A795E] border border-[#7A795E] px-3 py-1 rounded-full hover:bg-[#7A795E] hover:text-white transition flex items-center gap-1">
+                <button type="button" onclick="addStoryRow()" class="btn-secondary text-xs font-medium px-3 py-1 rounded-full transition flex items-center gap-1">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                     Tambah Momen
                 </button>
@@ -321,10 +468,10 @@
         <div class="card-surface p-6 md:p-8 mb-8">
             <div class="flex items-start space-x-4 mb-6">
                 <div class="mt-1">
-                    <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                 </div>
                 <div>
-                    <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Unggah Foto</h2>
+                    <h2 class="text-lg font-bold text-[#1E1D1B]">Unggah Foto</h2>
                     <p class="text-xs text-[#7D786E]">Foto prewedding untuk mempercantik desain undangan</p>
                 </div>
             </div>
@@ -338,7 +485,7 @@
                         <form action="{{ route('wedding.delete.photo', $index) }}" method="POST" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="bg-red-600/90 text-white text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <button type="submit" class="btn-secondary text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                 Hapus
                             </button>
@@ -367,10 +514,10 @@
             @csrf
             <div class="flex items-start space-x-4 mb-6">
                 <div class="mt-1">
-                    <svg class="w-5 h-5 text-[#5C594F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <svg class="w-5 h-5 text-[#747451]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                 </div>
                 <div>
-                    <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Pilih Template Design Undangan</h2>
+                    <h2 class="text-lg font-bold text-[#1E1D1B]">Pilih Template Design Undangan</h2>
                     <p class="text-xs text-[#7D786E]">Pilih template design undangan yang sesuai dengan konsep pernikahan</p>
                 </div>
             </div>
@@ -379,14 +526,14 @@
                 {{-- Whimsical Design --}}
                 <label class="cursor-pointer block">
                     <input type="radio" name="template" value="whimsical" class="peer hidden" {{ ($wedding->template ?? 'whimsical') === 'whimsical' ? 'checked' : '' }}>
-                    <div class="p-4 rounded-xl border border-[#C9C1B2] bg-[#EAE3D5] peer-checked:border-2 peer-checked:border-[#7A795E] transition">
+                    <div class="p-4 rounded-xl border border-[#C9C1B2] bg-[#EAE3D5] peer-checked:border-2 peer-checked:border-[#747451] transition">
                         <h3 class="text-xs font-bold text-[#1E1D1B] mb-3">Whimsical design</h3>
                         <div class="h-44 rounded-lg bg-[#D3DDD6] overflow-hidden mb-3">
                             <img src="{{ asset('images/template-whimsical.png') }}" onerror="this.src='https://placehold.co/400x240/D3DDD6/3D3B35?text=Whimsical+Design'" alt="Whimsical design" class="w-full h-full object-cover">
                         </div>
                         <p class="text-[11.5px] text-[#5C594F] leading-relaxed mb-4">Cocok untuk tema pernikahan rustic garden, bohemian, dan selebrasi intim penuh kehangatan.</p>
                         <div class="flex justify-end">
-                            <span class="px-5 py-1 rounded-full text-[11px] font-medium bg-[#7A795E] text-white">pilih</span>
+                            <span class="px-5 py-1 rounded-full text-[11px] font-medium bg-[#747451] text-white">pilih</span>
                         </div>
                     </div>
                 </label>
@@ -394,14 +541,14 @@
                 {{-- Minimalist Design --}}
                 <label class="cursor-pointer block">
                     <input type="radio" name="template" value="minimalist" class="peer hidden" {{ ($wedding->template ?? '') === 'minimalist' ? 'checked' : '' }}>
-                    <div class="p-4 rounded-xl border border-[#C9C1B2] bg-[#EAE3D5] peer-checked:border-2 peer-checked:border-[#7A795E] transition">
+                    <div class="p-4 rounded-xl border border-[#C9C1B2] bg-[#EAE3D5] peer-checked:border-2 peer-checked:border-[#747451] transition">
                         <h3 class="text-xs font-bold text-[#1E1D1B] mb-3">Minimalist design</h3>
                         <div class="h-44 rounded-lg bg-[#D6CBD0] overflow-hidden mb-3">
                             <img src="{{ asset('images/template-minimalist.png') }}" onerror="this.src='https://placehold.co/400x240/D6CBD0/3D3B35?text=Minimalist+Design'" alt="Minimalist design" class="w-full h-full object-cover">
                         </div>
                         <p class="text-[11.5px] text-[#5C594F] leading-relaxed mb-4">Didesain khusus untuk perayaan indoor berkonsep modern dengan sentuhan yang elegan dan mewah.</p>
                         <div class="flex justify-end">
-                            <span class="px-5 py-1 rounded-full text-[11px] font-medium bg-[#7A795E] text-white">pilih</span>
+                            <span class="px-5 py-1 rounded-full text-[11px] font-medium bg-[#747451] text-white">pilih</span>
                         </div>
                     </div>
                 </label>
