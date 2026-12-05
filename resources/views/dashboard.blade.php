@@ -17,7 +17,7 @@
     {{-- 4 Kartu Statistik --}}
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         <x-dashboard.stat-card title="Konfirmasi" :value="$stats['total_konfirmasi']" subtitle="Total respon RSVP">
-            ✉️
+            👤
         </x-dashboard.stat-card>
 
         <x-dashboard.stat-card title="Tamu Hadir" :value="$stats['tamu_hadir']" :subtitle="$stats['persen_hadir'].'% dari total tamu'" color="text-[#3A7D44]">
@@ -25,10 +25,10 @@
         </x-dashboard.stat-card>
 
         <x-dashboard.stat-card title="Berhalangan" :value="$stats['berhalangan']" :subtitle="$stats['persen_absen'].'% berhalangan'" color="text-[#B84A3E]">
-            ⊗
+            ❌
         </x-dashboard.stat-card>
 
-        <x-dashboard.stat-card title="Doa & Momen" :value="$stats['total_ucapan']" subtitle="Ucapan & doa restu">
+        <x-dashboard.stat-card title="Doa Restu" :value="$stats['total_ucapan']" subtitle="Ucapan dari tamu">
             ❤️
         </x-dashboard.stat-card>
     </section>
@@ -73,7 +73,7 @@
             <div class="flex justify-between items-end mb-4">
                 <div>
                     <p class="text-[11px] tracking-widest uppercase font-bold text-[#818263]">BUKU TAMU DIGITAL</p>
-                    <h2 class="text-lg md:text-xl font-bold text-[#3C3E2B] mt-0.5">Ucapan & Foto Terbaru</h2>
+                    <h2 class="text-lg md:text-xl font-bold text-[#3C3E2B] mt-0.5">Ucapan Terbaru</h2>
                 </div>
                 <span class="text-lg md:text-xl font-bold text-[#3C3E2B]">{{ $stats['total_pesan'] }} Pesan</span>
             </div>

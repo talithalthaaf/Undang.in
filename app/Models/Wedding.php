@@ -20,4 +20,14 @@ class Wedding extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function rsvps()
+    {
+        return $this->hasMany(Rsvp::class);
+    }
+
+    public function guestbooks()
+    {
+        return $this->hasMany(Guestbook::class);
+    }
 }
