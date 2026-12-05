@@ -761,8 +761,8 @@
                     </p>
 
                     <p class="font-body text-body-md text-on-surface-variant text-balance max-w-md">
-                        Kami mengundang Anda mengenakan busana bernuansa lembut &amp; elegan: Cream, Sage, Peach, atau
-                        Beige.
+                        Kami mengundang Anda untuk mengenakan busana sesuai dengan ketentuan dresscode yang telah
+                        ditetapkan.
                     </p>
 
                 </article>
@@ -808,57 +808,72 @@
                         RSVP &amp; Doa Restu
                     </h2>
 
-                    <form id="rsvpForm"
-                        action="{{ Route::has('rsvp.store') ? route('rsvp.store', $wedding->id) : '#' }}"
-                        method="POST" class="flex flex-col gap-gutter-md">
-                        @csrf
 
-                        <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Nama</span>
+<form id="rsvpForm"
+    action="{{ route('rsvp.store', $wedding->id) }}"
+    method="POST"
+    class="flex flex-col gap-gutter-md">
 
-                            <input id="rsvpName" type="text" required placeholder="Nama Bapak/Ibu/Saudara/i"
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-                        </label>
+    @csrf
 
-                        <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Jumlah Kehadiran</span>
+    <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-primary">Nama</span>
+        <input id="rsvpName" name="nama_tamu" type="text"
+            required maxlength="100"
+            value="{{ old('nama_tamu') }}"
+            placeholder="Nama Bapak/Ibu/Saudara/i"
+            class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
+        @error('nama_tamu')
+            <span class="text-red-600 text-sm">{{ $message }}</span>
+        @enderror
+    </label>
 
-                            <input id="rsvpGuests" type="number" min="1" max="5" value="2"
-                                required
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-                        </label>
+    <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-primary">Jumlah Kehadiran</span>
+        <input id="rsvpGuests" name="jumlah_tamu" type="number"
+            min="1" max="5" value="{{ old('jumlah_tamu', 2) }}"
+            required
+            class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
+        @error('jumlah_tamu')
+            <span class="text-red-600 text-sm">{{ $message }}</span>
+        @enderror
+    </label>
 
-                        <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Konfirmasi Kehadiran</span>
+    <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-primary">Konfirmasi Kehadiran</span>
+        <select id="rsvpStatus" name="status_kehadiran" required
+            class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">
+            <option value="hadir">Ya, Saya Akan Hadir</option>
+            <option value="tidak_hadir">Maaf, Belum Bisa Hadir</option>
+        </select>
+        @error('status_kehadiran')
+            <span class="text-red-600 text-sm">{{ $message }}</span>
+        @enderror
+    </label>
 
-                            <select id="rsvpStatus"
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-                                <option value="Hadir">Ya, Saya Akan Hadir</option>
-                                <option value="Berhalangan">Maaf, Belum Bisa Hadir</option>
-                            </select>
-                        </label>
+    <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-primary">Ucapan dan Doa</span>
+        <textarea id="rsvpMessage" name="ucapan" rows="3"
+            required maxlength="1000"
+            placeholder="Tuliskan doa hangat untuk {{ $wedding->bride_nickname }} &amp; {{ $wedding->groom_nickname }}..."
+            class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface">{{ old('ucapan') }}</textarea>
+        @error('ucapan')
+            <span class="text-red-600 text-sm">{{ $message }}</span>
+        @enderror
+    </label>
 
-                        <label class="flex flex-col gap-gutter-xs">
-                            <span class="font-label text-label-lg text-primary">Ucapan dan Doa</span>
+    <button type="submit"
+        class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors whitespace-nowrap">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        <span class="font-label text-label-lg whitespace-nowrap">Kirim Konfirmasi</span>
+    </button>
 
-                            <textarea id="rsvpMessage" rows="3" required
-                                placeholder="Tuliskan doa hangat untuk {{ $wedding->bride_nickname }} &amp; {{ $wedding->groom_nickname }}..."
-                                class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
-                        </label>
-
-                        <button type="submit"
-                            class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors whitespace-nowrap">
-
-                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                            <span class="font-label text-label-lg whitespace-nowrap">Kirim Konfirmasi</span>
-
-                        </button>
-
-                        <p id="rsvpSuccess" class="hidden font-body text-body-md text-secondary" role="status">
-                            Terima kasih! Konfirmasi Anda telah tersimpan.
-                        </p>
-
-                    </form>
+    @if (session('success'))
+        <p class="font-body text-body-md text-secondary" role="status">
+            {{ session('success') }}
+        </p>
+    @endif
+</form>
                 </div>
 
                 <!-- wedding wishes -->
