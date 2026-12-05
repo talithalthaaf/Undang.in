@@ -33,11 +33,11 @@
 
     <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-10">
         <h1 class="font-serif-display text-3xl md:text-[34px] font-bold text-[#1E1D1B] tracking-tight">Pengaturan dan Data Pernikahan</h1>
-        <p class="text-[13px] text-[#6E6A61] mt-1.5">Lengkapi informasi pernikahan Anda untuk ditampilkan otomatis pada template undangan digital</p>
+        <p class="text-[13px] text-[#6E6A61] mt-1.5">Lengkapi informasi pernikahan anda untuk ditampilkan otomatis pada template undangan digital</p>
 
         <div class="flex items-center justify-between my-10 px-2 md:px-6">
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-full bg-[#7A795E] text-white flex items-center justify-center text-xs font-serif-display font-bold">1</div>
+               <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-serif-display font-bold">1</div>
                 <div>
                     <p class="text-xs font-bold text-[#1E1D1B]">Data Pengantin</p>
                     <p class="text-[11px] text-[#8C877D]">Profil dan Keluarga</p>
@@ -56,7 +56,7 @@
                 <div class="w-8 h-8 rounded-full bg-[#E5DEC9] text-[#6E6A61] flex items-center justify-center text-xs font-serif-display font-bold">3</div>
                 <div>
                     <p class="text-xs font-bold text-[#1E1D1B]">Galeri Foto</p>
-                    <p class="text-[11px] text-[#8C877D]">Prewedding dan Video</p>
+                    <p class="text-[11px] text-[#8C877D]">Galeri foto prewedding</p>
                 </div>
             </div>
         </div>
@@ -109,16 +109,15 @@
                     </h3>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Lengkap & Gelar</label>
-                        <input type="text" name="groom_name" value="{{ old('groom_name', $wedding->groom_name) }}" placeholder="Dimas Prasetyo, S.T." class="form-input" required>
+                        <input type="text" name="groom_name" value="{{ old('groom_name', $wedding->groom_name) }}" placeholder="Contoh: Dimas Prasetyo, S.T." class="form-input" required>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Panggilan</label>
-                        <input type="text" name="groom_nickname" value="{{ old('groom_nickname', $wedding->groom_nickname) }}" placeholder="Dimas" class="form-input" required>
+                        <input type="text" name="groom_nickname" value="{{ old('groom_nickname', $wedding->groom_nickname) }}" placeholder="Contoh: Dimas" class="form-input" required>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Orang Tua / Wali</label>
-                        <input type="text" name="groom_parents" value="{{ old('groom_parents', $wedding->groom_parents) }}" placeholder="Bpk. Bambang Wijaya & Ibu Ratna" class="form-input" required>
-                        <p class="text-[10.5px] text-[#8C877D] mt-1">Contoh: Putra pertama dari Bpk. ... & Ibu ...</p>
+                        <input type="text" name="groom_parents" value="{{ old('groom_parents', $wedding->groom_parents) }}" placeholder="Contoh:Putra pertama dari Bapak Bambang Wijaya & Ibu Ratna" class="form-input" required>
                     </div>
                 </div>
 
@@ -130,16 +129,15 @@
                     </h3>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Lengkap & Gelar</label>
-                        <input type="text" name="bride_name" value="{{ old('bride_name', $wedding->bride_name) }}" placeholder="Alya Dhamierea, S.Kom." class="form-input" required>
+                        <input type="text" name="bride_name" value="{{ old('bride_name', $wedding->bride_name) }}" placeholder="Contoh:Alya Dhamierea, S.Kom." class="form-input" required>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Panggilan</label>
-                        <input type="text" name="bride_nickname" value="{{ old('bride_nickname', $wedding->bride_nickname) }}" placeholder="Dhami" class="form-input" required>
+                        <input type="text" name="bride_nickname" value="{{ old('bride_nickname', $wedding->bride_nickname) }}" placeholder="Contoh: Dhami" class="form-input" required>
                     </div>
                     <div>
                         <label class="block text-xs font-medium mb-1">Nama Orang Tua / Wali</label>
-                        <input type="text" name="bride_parents" value="{{ old('bride_parents', $wedding->bride_parents) }}" placeholder="Bpk. Doni & Ibu Rea" class="form-input" required>
-                        <p class="text-[10.5px] text-[#8C877D] mt-1">Contoh: Putri pertama dari Bpk. ... & Ibu ...</p>
+                        <input type="text" name="bride_parents" value="{{ old('bride_parents', $wedding->bride_parents) }}" placeholder="Contoh: Putri kedua dari Bapak Doni & Ibu Rea" class="form-input" required>
                     </div>
                 </div>
             </div>
@@ -161,7 +159,7 @@
                 </div>
                 <div>
                     <h2 class="font-serif-display text-lg font-bold text-[#1E1D1B]">Waktu dan Lokasi Acara</h2>
-                    <p class="text-xs text-[#7D786E]">Detail pelaksanaan akad dan resepsi</p>
+                    <p class="text-xs text-[#7D786E]">Detail pelaksanaan akad dan resepsi pernikahan</p>
                 </div>
             </div>
 
@@ -184,11 +182,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Nama Tempat / Venue / Gedung</label>
-                    <input type="text" name="akad_venue" value="{{ old('akad_venue', $wedding->akad_venue) }}" placeholder="Gedung Arsip Jakarta" class="form-input" required>
+                    <input type="text" name="akad_venue" value="{{ old('akad_venue', $wedding->akad_venue) }}" placeholder="Contoh: Gedung Arsip Jakarta" class="form-input" required>
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Alamat Lengkap Venue</label>
-                    <input type="text" name="akad_address" value="{{ old('akad_address', $wedding->akad_address) }}" placeholder="Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
+                    <input type="text" name="akad_address" value="{{ old('akad_address', $wedding->akad_address) }}" placeholder="Contoh: Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Tautan Google Maps</label>
@@ -215,11 +213,11 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Nama Tempat / Venue / Gedung</label>
-                    <input type="text" name="resepsi_venue" value="{{ old('resepsi_venue', $wedding->resepsi_venue) }}" placeholder="Gedung Arsip Jakarta" class="form-input" required>
+                    <input type="text" name="resepsi_venue" value="{{ old('resepsi_venue', $wedding->resepsi_venue) }}" placeholder="Contoh: Gedung Arsip Jakarta" class="form-input" required>
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Alamat Lengkap Venue</label>
-                    <input type="text" name="resepsi_address" value="{{ old('resepsi_address', $wedding->resepsi_address) }}" placeholder="Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
+                    <input type="text" name="resepsi_address" value="{{ old('resepsi_address', $wedding->resepsi_address) }}" placeholder="Contoh:Jalan Bungasari No.15, Jakarta Timur" class="form-input" required>
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Tautan Google Maps</label>
@@ -251,11 +249,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label class="block text-xs font-medium mb-1">Panduan Dresscode</label>
-                    <input type="text" name="dresscode" value="{{ old('dresscode', $wedding->dresscode) }}" placeholder="Early warm pastel" class="form-input">
+                    <input type="text" name="dresscode" value="{{ old('dresscode', $wedding->dresscode) }}" placeholder="Contoh: Early warm pastel" class="form-input">
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1">Ketentuan</label>
-                    <input type="text" name="additional_notes" value="{{ old('additional_notes', $wedding->additional_notes) }}" placeholder="tamu undangan diharapkan hadir tepat waktu" class="form-input">
+                    <input type="text" name="additional_notes" value="{{ old('additional_notes', $wedding->additional_notes) }}" placeholder="Contoh: tamu undangan diharapkan hadir tepat waktu" class="form-input">
                     <p class="text-[10.5px] text-[#8C877D] mt-1">catatan : ketentuan disesuaikan masing-masing mempelai</p>
                 </div>
             </div>
