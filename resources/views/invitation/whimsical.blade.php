@@ -791,7 +791,7 @@
             </div>
         </section>
 
-   
+
         <!-- 7 and 8. rsvp and wedding wishes -->
         <section id="rsvp"
             class="relative bg-ivory-warm border-t border-outline-variant px-gutter-md md:px-gutter-xl py-section overflow-hidden">
@@ -809,11 +809,8 @@
                         RSVP &amp; Doa Restu
                     </h2>
 
-                    <form
-                        id="rsvpForm"
-                        action="{{ route('rsvp.store', ['weddingId' => $wedding->id]) }}"
-                        method="POST"
-                        class="flex flex-col gap-gutter-md">
+                    <form id="rsvpForm" action="{{ route('rsvp.store', ['weddingId' => $wedding->id]) }}"
+                        method="POST" class="flex flex-col gap-gutter-md">
 
 
                         @csrf
@@ -824,14 +821,8 @@
                                 Nama
                             </span>
 
-                            <input
-                                id="rsvpName"
-                                name="nama_tamu"
-                                type="text"
-                                value="{{ old('nama_tamu') }}"
-                                required
-                                maxlength="100"
-                                placeholder="Nama Bapak/Ibu/Saudara/i"
+                            <input id="rsvpName" name="nama_tamu" type="text" value="{{ old('nama_tamu') }}"
+                                required maxlength="100" placeholder="Nama Bapak/Ibu/Saudara/i"
                                 class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
                         </label>
 
@@ -841,17 +832,16 @@
                                 Konfirmasi Kehadiran
                             </span>
 
-                            <select
-                                id="rsvpStatus"
-                                name="status_kehadiran"
-                                required
+                            <select id="rsvpStatus" name="status_kehadiran" required
                                 class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
 
-                                <option value="hadir" {{ old('status_kehadiran', 'hadir') === 'hadir' ? 'selected' : '' }}>
+                                <option value="hadir"
+                                    {{ old('status_kehadiran', 'hadir') === 'hadir' ? 'selected' : '' }}>
                                     Ya, Saya Akan Hadir
                                 </option>
 
-                                <option value="tidak_hadir" {{ old('status_kehadiran') === 'tidak_hadir' ? 'selected' : '' }}>
+                                <option value="tidak_hadir"
+                                    {{ old('status_kehadiran') === 'tidak_hadir' ? 'selected' : '' }}>
                                     Maaf, Belum Bisa Hadir
                                 </option>
                             </select>
@@ -863,14 +853,8 @@
                                 Jumlah Kehadiran
                             </span>
 
-                            <input
-                                id="rsvpGuests"
-                                name="jumlah_tamu"
-                                type="number"
-                                min="1"
-                                max="5"
-                                value="{{ old('jumlah_tamu', 1) }}"
-                                required
+                            <input id="rsvpGuests" name="jumlah_tamu" type="number" min="1" max="5"
+                                value="{{ old('jumlah_tamu', 1) }}" required
                                 class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">
                         </label>
 
@@ -880,19 +864,13 @@
                                 Ucapan dan Doa
                             </span>
 
-                            <textarea
-                                id="rsvpMessage"
-                                name="ucapan"
-                                rows="3"
-                                required
-                                maxlength="1000"
+                            <textarea id="rsvpMessage" name="ucapan" rows="3" required maxlength="1000"
                                 placeholder="Tuliskan doa hangat..."
                                 class="w-full rounded-md border border-blush-mid bg-ivory-warm px-gutter-md py-3">{{ old('ucapan') }}</textarea>
                         </label>
 
                         <!-- Submit -->
-                        <button
-                            type="submit"
+                        <button type="submit"
                             class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary border border-primary-container shadow-lg hover:bg-primary-container transition-colors">
 
                             <span class="material-symbols-outlined" aria-hidden="true">
@@ -933,13 +911,11 @@
                     <div id="wishesList" class="flex flex-col gap-gutter-md">
 
                         @forelse ($guestbooks as $guestbook)
-                            <article
-                                class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
+                            <article class="bg-ivory-warm border border-blush-mid rounded-lg p-gutter-md shadow-sm">
 
                                 <div class="flex items-center gap-1.5 mb-gutter-xs">
 
-                                    <span
-                                        class="material-symbols-outlined text-blush-deep text-title-md"
+                                    <span class="material-symbols-outlined text-blush-deep text-title-md"
                                         aria-hidden="true">
                                         local_florist
                                     </span>
@@ -1128,7 +1104,7 @@
 
 
 
-            
+
         // Mengatur jumlah tamu berdasarkan status kehadiran
         (function() {
             const status = document.getElementById('rsvpStatus');
@@ -1155,9 +1131,6 @@
 
             aturJumlahTamu();
         })();
-
-
-
     </script>
 
 </body>
