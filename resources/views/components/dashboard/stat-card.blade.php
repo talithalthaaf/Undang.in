@@ -1,6 +1,6 @@
 @props(['title', 'value', 'subtitle', 'color' => 'text-[#5A5B43]'])
 
-<div style="background-color: var(--oat-latte);" class="rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+<div style="background-color: var(--oat-latte); font-family: 'Plus Jakarta Sans', sans-serif;" class="rounded-2xl p-5 flex flex-col justify-between shadow-sm">
     <div class="flex justify-between items-start gap-2">
         <span class="text-base font-bold leading-snug {{ $color }}">{{ $title }}</span>
         <div style="background-color: var(--coconut-cream);" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 shadow-2xs">

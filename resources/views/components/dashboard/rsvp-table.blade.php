@@ -1,8 +1,8 @@
 @props(['rsvps', 'totalTanggapan'])
 
-<div>
-    <p class="text-[11px] tracking-widest uppercase font-bold text-[#818263]">LIVE STREAM RSVP</p>
-    <h2 class="text-lg md:text-xl font-bold text-[#3C3E2B] mt-0.5 mb-4">Konfirmasi RSVP Terkini</h2>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif;">
+    <p style="font-family: 'Plus Jakarta Sans', sans-serif;" class="text-[11px] tracking-widest uppercase font-bold text-[#818263]">LIVE STREAM RSVP</p>
+    <h2 style="font-family: 'Inknut Antiqua', serif;" class="text-lg md:text-xl font-bold text-[#3C3E2B] mt-0.5 mb-4">Konfirmasi RSVP Terkini</h2>
 
     <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-[#EFEAE0]">
         <table class="w-full text-left border-collapse">
@@ -14,7 +14,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-[#F3EFE6] text-xs">
-                @foreach($rsvps as $rsvp)
+                @forelse($rsvps as $rsvp)
                 <tr class="hover:bg-[#FFFAF2] transition">
                     <td class="py-3.5 px-4">
                         <div class="flex items-center gap-3">
@@ -42,7 +42,13 @@
                         {{ $rsvp->pax }}
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr>
+                    <td colspan="3" class="py-6 px-4 text-center text-xs text-[#6E6F52]">
+                        Belum ada konfirmasi RSVP masuk.
+                    </td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
