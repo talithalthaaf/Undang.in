@@ -6,19 +6,82 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Models\Wedding;
 
 class DashboardController extends Controller
 {
+    private function firstTwoWords(string $text): string
+    {
+        $clean = preg_replace('/\s+/', ' ', str_replace(',', ' ', trim($text)));
+        $parts = array_values(array_filter(preg_split('/\s+/', trim($clean))));
+
+        return implode(' ', array_slice($parts, 0, 2));
+    }
+
+    private function formatCoupleName(?Wedding $weddingModel): string
+    {
+        if (!$weddingModel) {
+            return 'Nama Pengantin';
+        }
+
+        $rawCouple = $weddingModel->couple_name
+            ?? trim(
+                ($weddingModel->groom_name ?? '') . ' & ' .
+                ($weddingModel->bride_name ?? ''),
+                " &\t\n\r\0\x0B"
+            );
+
+        if ($rawCouple === '') {
+            return 'Nama Pengantin';
+        }
+
+        $sides = preg_split('/\s*&\s*|\s+dan\s+/i', $rawCouple);
+
+        $shortSides = array_values(array_filter(array_map(
+            fn ($side) => $this->firstTwoWords((string) $side),
+            $sides
+        )));
+
+        return !empty($shortSides)
+            ? implode(' & ', $shortSides)
+            : 'Nama Pengantin';
+    }
+
     public function index(Request $request)
     {
         // 1. Ambil wedding milik akun yang sedang login
         $user = Auth::user();
         $wedding = $user->wedding;
 
-        // Jika belum memiliki wedding, arahkan ke halaman edit
         if (!$wedding) {
             return redirect()->route('wedding.edit');
         }
+
+        // Format nama pasangan untuk dashboard
+        $wedding->couple_name = $this->formatCoupleName($wedding);
+
+        // Format tanggal dan waktu acara
+        $rawDate = $wedding->resepsi_date
+            ?? $wedding->event_date
+            ?? $wedding->wedding_date
+            ?? $wedding->akad_date
+            ?? null;
+
+        $timeText = '';
+
+        if (!empty($wedding->resepsi_start_time)) {
+            $start = Carbon::parse($wedding->resepsi_start_time)->format('H.i');
+
+            $end = !empty($wedding->resepsi_end_time)
+                ? ' - ' . Carbon::parse($wedding->resepsi_end_time)->format('H.i')
+                : '';
+
+            $timeText = " pukul {$start}{$end} WIB";
+        }
+
+        $wedding->event_date = $rawDate
+            ? Carbon::parse($rawDate)->locale('id')->translatedFormat('l, d F Y') . $timeText
+            : 'Tanggal belum diatur';
 
         // Session pin dipisahkan berdasarkan wedding
         $pinSessionKey = 'pinned_wishes_' . $wedding->id;
@@ -26,7 +89,9 @@ class DashboardController extends Controller
 
         // Helper pembuat inisial nama
         $makeInitials = function (string $name): string {
-            $words = preg_split('/\s+/', trim($name));
+            $words = array_values(array_filter(
+                preg_split('/\s+/', trim($name))
+            ));
 
             if (count($words) >= 2) {
                 return strtoupper(
@@ -38,7 +103,7 @@ class DashboardController extends Controller
             return strtoupper(mb_substr($name, 0, 2));
         };
 
-        // 2. Ambil RSVP HANYA milik wedding yang sedang login
+        // 2. Ambil RSVP hanya milik wedding yang sedang login
         $rsvpRows = DB::table('rsvps')
             ->where('wedding_id', $wedding->id)
             ->orderByDesc('created_at')
@@ -66,11 +131,12 @@ class DashboardController extends Controller
             ? 100 - $persenHadir
             : 0;
 
-        $recentRsvps = $request->boolean('all_rsvps')
+        // Tampilkan 5 RSVP terbaru, atau semua jika diminta
+        $rsvpSlice = $request->boolean('all_rsvps')
             ? $rsvpRows
             : $rsvpRows->take(5);
 
-        $recentRsvps = $recentRsvps->map(function ($row) use ($makeInitials) {
+        $recentRsvps = $rsvpSlice->map(function ($row) use ($makeInitials) {
             $isHadir = $row->status_kehadiran === 'hadir';
 
             return (object) [
@@ -83,7 +149,7 @@ class DashboardController extends Controller
             ];
         });
 
-        // 3. Ambil Guestbook HANYA milik wedding yang sedang login
+        // 3. Ambil guestbook hanya milik wedding yang sedang login
         $wishRows = DB::table('guestbooks')
             ->where('wedding_id', $wedding->id)
             ->orderByDesc('created_at')
@@ -91,25 +157,26 @@ class DashboardController extends Controller
 
         $totalPesan = $wishRows->count();
 
-        $recentWishes = $wishRows->map(function ($row) use ($pinnedIds, $makeInitials) {
-            return (object) [
-                'id'        => $row->id,
-                'initials'  => $makeInitials($row->nama_tamu),
-                'sender'    => $row->nama_tamu,
-                'time_ago'  => $row->created_at
-                    ? Carbon::parse($row->created_at)->diffForHumans()
-                    : 'Baru saja',
-                'message'   => $row->ucapan,
-                'photo_url' => null,
-                'is_pinned' => in_array((int) $row->id, $pinnedIds),
-            ];
-        })
-        ->sortByDesc('is_pinned')
-        ->when(
-            !$request->boolean('all_wishes'),
-            fn ($collection) => $collection->take(2)
-        )
-        ->values();
+        $recentWishes = $wishRows
+            ->map(function ($row) use ($pinnedIds, $makeInitials) {
+                return (object) [
+                    'id'        => $row->id,
+                    'initials'  => $makeInitials($row->nama_tamu),
+                    'sender'    => $row->nama_tamu,
+                    'time_ago'  => $row->created_at
+                        ? Carbon::parse($row->created_at)->diffForHumans()
+                        : 'Baru saja',
+                    'message'   => $row->ucapan,
+                    'photo_url' => null,
+                    'is_pinned' => in_array((int) $row->id, $pinnedIds),
+                ];
+            })
+            ->sortByDesc('is_pinned')
+            ->when(
+                !$request->boolean('all_wishes'),
+                fn ($collection) => $collection->take(2)
+            )
+            ->values();
 
         // 4. Statistik khusus wedding yang sedang login
         $stats = [

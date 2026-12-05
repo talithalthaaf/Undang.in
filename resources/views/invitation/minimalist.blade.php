@@ -532,8 +532,10 @@
                         <h2 class="font-headline italic text-headline-lg text-primary">Panduan Dresscode</h2>
                         <p class="font-script text-script-lg text-primary -mt-1">
                             {{ $wedding->dresscode ?? 'Bebas Rapi' }}</p>
-                        <p class="font-body text-body-md text-on-surface-variant text-pretty">Kami mengundang Anda
-                            mengenakan busana bernuansa lembut &amp; elegan.</p>
+                        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                            Kami mengundang Anda untuk mengenakan busana sesuai dengan ketentuan dresscode yang telah
+                            ditetapkan.
+                        </p>
                     </article>
 
                     <article

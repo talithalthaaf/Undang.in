@@ -13,6 +13,9 @@ class Rsvp extends Model
         'jumlah_tamu',
     ];
 
-   
+    public function wedding()
+    {
+        return $this->belongsTo(Wedding::class);
+    }
 
 }

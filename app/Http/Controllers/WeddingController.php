@@ -71,7 +71,7 @@ class WeddingController extends Controller
         return back()->with('success', 'Catatan tambahan & ketentuan berhasil disimpan!');
     }
 
-    //card 4: Simpan Love Story 
+    //card 4: Simpan Love Story
     public function updateStory(Request $request)
     {
         $request->validate([
@@ -119,7 +119,7 @@ class WeddingController extends Controller
         return back()->with('success', 'Foto berhasil dihapus!');
     }
 
-    //simpan pilihan template 
+    //simpan pilihan template design undangan
     public function updateTemplate(Request $request)
     {
         $validated = $request->validate([
@@ -145,16 +145,16 @@ class WeddingController extends Controller
             $wedding->save();
         }
 
-        // ke halaman dashboard pengantin (kotak HP & link) setelah klik tombol Generate
-        return redirect()->route('wedding.dashboard')
+        // ke halaman preview (kotak HP & link) setelah klik tombol Generate
+        return redirect()->route('wedding.preview')
                          ->with('success', 'Tautan undangan unik siap dibagikan!');
     }
 
     // dashboard preview
-    public function dashboard()
+    public function preview()
     {
         $wedding = $this->getUserWedding();
-        return view('wedding.dashboard', compact('wedding')); 
+        return view('wedding.preview', compact('wedding'));
     }
 
     // menampilkan Undangan untuk Tamu (desain whimsical or minimalist)

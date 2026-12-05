@@ -533,7 +533,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
 
-                    @forelse ($wedding->love_stories ?? [] as $story)
+                    @forelse ($loveStories as $story)
                         <article
                             class="bg-surface-container-lowest border border-blush-mid rounded-xl p-gutter-lg vintage-card-shadow flex flex-col gap-gutter-xs">
 
@@ -761,8 +761,8 @@
                     </p>
 
                     <p class="font-body text-body-md text-on-surface-variant text-balance max-w-md">
-                        Kami mengundang Anda mengenakan busana bernuansa lembut &amp; elegan: Cream, Sage, Peach, atau
-                        Beige.
+                        Kami mengundang Anda untuk mengenakan busana sesuai dengan ketentuan dresscode yang telah
+                        ditetapkan.
                     </p>
 
                 </article>
@@ -814,6 +814,7 @@
                         action="{{ route('rsvp.store', ['weddingId' => $wedding->id]) }}"
                         method="POST"
                         class="flex flex-col gap-gutter-md">
+
 
                         @csrf
 
@@ -916,6 +917,7 @@
                                 {{ $errors->first() }}
                             </div>
                         @endif
+
 
                     </form>
                 </div>
@@ -1125,6 +1127,7 @@
         })();
 
 
+
             
         // Mengatur jumlah tamu berdasarkan status kehadiran
         (function() {
@@ -1152,6 +1155,7 @@
 
             aturJumlahTamu();
         })();
+
 
 
     </script>

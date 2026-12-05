@@ -10,6 +10,11 @@ class Guestbook extends Model
        'wedding_id',
         'nama_tamu',
         'ucapan',
+        'is_pinned',
     ];
 
+    public function wedding()
+    {
+        return $this->belongsTo(Wedding::class);
+    }
 }
